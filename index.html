@@ -66,6 +66,9 @@
     border: 1px solid var(--line); background: transparent; color: var(--text);
     border-radius: 10px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer;
   }
+  .support { margin-top: 22px; display: block; }
+  .tg { background: #2AABEE; color: #fff; }
+  .mail { color: var(--gold); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -100,6 +103,15 @@
   <div class="small" id="notAndroid" hidden>
     Сейчас Manga Hoshi есть только для Android. Откройте эту ссылку на телефоне с Android.
   </div>
+
+  <!-- Поддержка: эту страницу можно указать как Support URL в магазинах -->
+  <section class="card support" id="support">
+    <b>Поддержка</b>
+    <div class="small">Нашли ошибку, битую главу или есть вопрос — напишите нам, ответим.</div>
+    <a class="btn tg" href="https://t.me/MangaHoshiBot?start=support">Написать в Telegram</a>
+    <div class="small">Или на почту:
+      <a class="mail" href="mailto:support.mangahoshi@gmail.com">support.mangahoshi@gmail.com</a></div>
+  </section>
 </main>
 <script>
 (function () {
