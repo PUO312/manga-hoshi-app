@@ -38,7 +38,23 @@
     display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
     margin: 14px -28px 0; padding: 0 28px 12px; scrollbar-width: thin;
   }
+  .shots.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+  @media (hover: hover) and (pointer: fine) { .shots { cursor: grab; } }
+  .shots-wrap { position: relative; }
+  .shots-arrow {
+    position: absolute; top: calc(50% - 40px); z-index: 2;
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--border-color); background: rgba(17, 22, 41, 0.92);
+    color: var(--text-main); font-size: 1.4rem; line-height: 1;
+    display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.2s ease;
+  }
+  .shots-arrow:hover { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+  .shots-arrow.prev { left: -10px; }
+  .shots-arrow.next { right: -10px; }
+  .shots-arrow[disabled] { opacity: 0; pointer-events: none; }
   .shot { flex: none; width: 220px; scroll-snap-align: start; margin: 0; }
+  .shot video, .shot img { -webkit-user-drag: none; }
   .shot video, .shot img {
     display: block; width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover;
     border-radius: 22px; background: var(--bg-secondary);
@@ -128,8 +144,11 @@
     <!-- Как это выглядит: видео без звука по кругу (media/, исходники — с iPhone) -->
     <section class="card gallery" id="gallery">
       <h2>Как это выглядит</h2>
-      <div class="muted">Листайте вбок →</div>
-      <div class="shots">
+      <div class="muted">Листайте вбок пальцем, мышкой или стрелками</div>
+      <div class="shots-wrap">
+      <button class="shots-arrow prev" type="button" aria-label="Назад">‹</button>
+      <button class="shots-arrow next" type="button" aria-label="Вперёд">›</button>
+      <div class="shots" id="shots">
         <figure class="shot">
           <video src="media/home.mp4" poster="media/home-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
           <figcaption><b>Главная</b>Топ, «Сейчас читаю», новые тайтлы и меню</figcaption>
@@ -162,6 +181,7 @@
           <img src="media/login.jpg" alt="Вход в аккаунт" loading="lazy">
           <figcaption><b>Вход</b>Почта, Google или Telegram — или читайте без аккаунта</figcaption>
         </figure>
+      </div>
       </div>
     </section>
 
@@ -307,6 +327,53 @@
       })
       .catch(function () {});
   }
+
+  // Лента экранов: стрелки и перетаскивание мышкой (пальцем — и так листается)
+  (function () {
+    var box = document.getElementById('shots');
+    var prev = document.querySelector('.shots-arrow.prev');
+    var next = document.querySelector('.shots-arrow.next');
+    function step() {
+      var first = box.querySelector('.shot');
+      return first ? first.getBoundingClientRect().width + 14 : 234;
+    }
+    function arrows() {
+      prev.disabled = box.scrollLeft <= 4;
+      next.disabled = box.scrollLeft + box.clientWidth >= box.scrollWidth - 4;
+    }
+    prev.onclick = function () { box.scrollBy({ left: -step(), behavior: 'smooth' }); };
+    next.onclick = function () { box.scrollBy({ left: step(), behavior: 'smooth' }); };
+    box.addEventListener('scroll', arrows, { passive: true });
+    window.addEventListener('resize', arrows);
+    arrows();
+
+    var down = false, moved = false, startX = 0, startLeft = 0;
+    box.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = box.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) { moved = true; box.classList.add('dragging'); }
+      if (moved) { box.scrollLeft = startLeft - dx; e.preventDefault(); }
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        box.classList.remove('dragging');
+        // Довести до ближайшего экрана (snap включается обратно)
+        var s = step();
+        box.scrollTo({ left: Math.round(box.scrollLeft / s) * s, behavior: 'smooth' });
+      }
+    });
+    // После перетаскивания — не считать это нажатием
+    box.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  })();
 
   // Сразу пробуем открыть приложение (один раз, не после возврата)
   if (android && openUrl && !noApp) {

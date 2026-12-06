@@ -8,16 +8,16 @@
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="media/home.gif" width="200" alt="Главная"><br><b>Главная</b><br><sub>Топ, «Сейчас читаю», меню</sub></td>
-    <td align="center" width="25%"><img src="media/top_catalog.jpg" width="200" alt="Каталог и топ"><br><b>Каталог и топ</b><br><sub>Поиск, фильтры, рейтинг</sub></td>
-    <td align="center" width="25%"><img src="media/manga_title.gif" width="200" alt="Страница тайтла"><br><b>Страница тайтла</b><br><sub>Описание, переводчики, похожие</sub></td>
-    <td align="center" width="25%"><img src="media/glavi.gif" width="200" alt="Главы"><br><b>Главы</b><br><sub>Поиск, «Спасибо», скачивание</sub></td>
+    <td align="center"><img src="media/home.gif" width="160" height="347" alt="Главная"><br><b>Главная</b><br><sub>Топ, «Сейчас читаю», меню</sub></td>
+    <td align="center"><img src="media/top_catalog-sm.jpg" width="160" height="347" alt="Каталог и топ"><br><b>Каталог и топ</b><br><sub>Поиск, фильтры, рейтинг</sub></td>
+    <td align="center"><img src="media/manga_title.gif" width="160" height="347" alt="Тайтл"><br><b>Тайтл</b><br><sub>Описание, переводчики</sub></td>
+    <td align="center"><img src="media/glavi.gif" width="160" height="347" alt="Главы"><br><b>Главы</b><br><sub>«Спасибо», скачивание</sub></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><img src="media/reader.gif" width="200" alt="Читалка"><br><b>Читалка</b><br><sub>Лентой или по страницам</sub></td>
-    <td align="center" width="25%"><img src="media/profile.gif" width="200" alt="Профиль"><br><b>Профиль</b><br><sub>Статистика и достижения</sub></td>
-    <td align="center" width="25%"><img src="media/download.jpg" width="200" alt="Загрузки"><br><b>Загрузки</b><br><sub>Чтение без интернета</sub></td>
-    <td align="center" width="25%"><img src="media/login.jpg" width="200" alt="Вход"><br><b>Вход</b><br><sub>Почта, Google, Telegram</sub></td>
+    <td align="center"><img src="media/reader.gif" width="160" height="347" alt="Читалка"><br><b>Читалка</b><br><sub>Лентой или по страницам</sub></td>
+    <td align="center"><img src="media/profile.gif" width="160" height="347" alt="Профиль"><br><b>Профиль</b><br><sub>Статистика, достижения</sub></td>
+    <td align="center"><img src="media/download-sm.jpg" width="160" height="347" alt="Загрузки"><br><b>Загрузки</b><br><sub>Без интернета</sub></td>
+    <td align="center"><img src="media/login-sm.jpg" width="160" height="347" alt="Вход"><br><b>Вход</b><br><sub>Почта, Google, Telegram</sub></td>
   </tr>
 </table>
 
