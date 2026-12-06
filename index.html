@@ -69,6 +69,11 @@
   .support { margin-top: 22px; display: block; }
   .tg { background: #2AABEE; color: #fff; }
   .mail { color: var(--gold); }
+  .ios summary { cursor: pointer; font-weight: 700; }
+  .ios ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+  .ios li { margin-bottom: 8px; }
+  .ios li b { color: var(--text); }
+  .ios a { color: var(--gold); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -94,15 +99,37 @@
   </section>
 
   <a class="btn primary" id="open" href="#">Открыть в приложении</a>
-  <a class="btn secondary" id="download"
-     href="https://github.com/PUO312/manga-hoshi-app/releases/latest/download/MangaHoshi.apk">Скачать приложение (Android)</a>
+  <div id="downloads">
+    <a class="btn secondary" id="download"
+       href="https://github.com/PUO312/manga-hoshi-app/releases/latest/download/MangaHoshi.apk">Скачать для Android (APK)</a>
+    <a class="btn secondary" id="downloadIos"
+       href="https://github.com/PUO312/manga-hoshi-app/releases/download/ios-latest/MangaHoshi.ipa">Скачать для iPhone (.ipa)</a>
+  </div>
   <div class="small" id="hint">
-    Приложение ставится файлом APK. Если телефон спросит — разрешите установку
-    из этого источника. Обновления приложение предложит само.
+    Android: приложение ставится файлом APK. Если телефон спросит — разрешите
+    установку из этого источника. Обновления приложение предложит само.
   </div>
-  <div class="small" id="notAndroid" hidden>
-    Сейчас Manga Hoshi есть только для Android. Откройте эту ссылку на телефоне с Android.
-  </div>
+
+  <!-- iPhone: неподписанный .ipa (сборка Codemagic), ставится через Sideloadly -->
+  <details class="card ios" id="iosHelp">
+    <summary>Как установить на iPhone</summary>
+    <ol>
+      <li>Понадобится <b>компьютер</b> (Windows или Mac) и кабель для iPhone.
+        Скачайте файл <b>MangaHoshi.ipa</b> кнопкой выше — на компьютер.</li>
+      <li>Установите <a href="https://sideloadly.io" rel="noopener">Sideloadly</a>.
+        На Windows ещё нужны iTunes и iCloud — с сайта Apple, не из Microsoft Store.</li>
+      <li>Подключите iPhone к компьютеру и на телефоне нажмите <b>«Доверять»</b>.</li>
+      <li>Перетащите MangaHoshi.ipa в Sideloadly, введите свой Apple ID и нажмите
+        <b>Start</b>. Apple ID нужен, чтобы подписать приложение, — Manga Hoshi его не видит.</li>
+      <li>На iPhone: <b>Настройки → Основные → VPN и управление устройством</b> →
+        ваш Apple ID → <b>Доверять</b>.</li>
+      <li>iOS 16 и новее: <b>Настройки → Конфиденциальность и безопасность →
+        Режим разработчика</b> → включить и перезагрузить телефон.</li>
+    </ol>
+    <div class="small">С бесплатным Apple ID приложение работает 7 дней — потом
+      установите его так же ещё раз (закладки и прогресс сохранятся в аккаунте).
+      Новая версия — так же: скачайте свежий .ipa и поставьте поверх.</div>
+  </details>
 
   <!-- Поддержка: эту страницу можно указать как Support URL в магазинах -->
   <section class="card support" id="support">
@@ -127,6 +154,9 @@
   var i = codeRe.test(q.get('i') || '') ? q.get('i') : '';
   var noApp = q.get('noapp') === '1';
   var android = /android/i.test(navigator.userAgent);
+  // iPad с iPadOS 13+ называет себя Mac — отличаем по сенсорному экрану
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   // Путь в приложении
   var path = t ? 'title/' + t + (i ? '?i=' + encodeURIComponent(i) : '')
@@ -143,15 +173,23 @@
 
   var open = document.getElementById('open');
   if (openUrl) open.href = openUrl; else open.hidden = true;
-  if (!android) {
-    document.getElementById('notAndroid').hidden = false;
+  var apk = document.getElementById('download');
+  var ipa = document.getElementById('downloadIos');
+  var iosHelp = document.getElementById('iosHelp');
+  if (android) {
+    // На Android iPhone-версия не нужна
+    ipa.hidden = true;
+    iosHelp.hidden = true;
+  } else if (ios) {
+    apk.hidden = true;
     document.getElementById('hint').hidden = true;
+    iosHelp.open = true;
   }
   if (noApp || !android) {
-    // Приложения нет — главная кнопка «Скачать»
+    // Приложения нет (или не знаем) — главная кнопка «Скачать»
     open.className = 'btn secondary';
-    document.getElementById('download').className = 'btn primary';
-    open.parentNode.insertBefore(document.getElementById('download'), open);
+    (ios ? ipa : apk).className = 'btn primary';
+    open.parentNode.insertBefore(document.getElementById('downloads'), open);
   }
 
   if (i) {
