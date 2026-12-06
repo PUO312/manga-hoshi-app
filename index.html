@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manga Hoshi</title>
+<meta name="description" content="Manga Hoshi — читалка манги, манхвы и маньхуа на русском">
+<meta property="og:title" content="Manga Hoshi">
+<meta property="og:description" content="Читаю мангу в Manga Hoshi — присоединяйся!">
+<meta name="theme-color" content="#09090D">
+<!--
+  Страница-посадка для ссылок «Поделиться тайтлом» и приглашений.
+  Исходник — web_landing/index.html в репозитории приложения; сборка на GitHub
+  кладёт её в публичный репозиторий manga-hoshi-app (GitHub Pages).
+    ?t=<id тайтла>  — показать тайтл и открыть его в приложении
+    ?i=<код>        — приглашение друга (код = ID для друзей)
+  Открывает mangahoshi://title/<id>?i=<код> или mangahoshi://invite/<код>;
+  приложения нет — остаётся здесь с кнопкой «Скачать».
+-->
+<style>
+  :root {
+    --bg: #09090D; --card: #15151D; --line: #262633; --text: #F2F2F7;
+    --muted: #A0A0B2; --gold: #FFC94D; --gold-dark: #E8A317; --pink: #FF8AC8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center;
+    background-image: radial-gradient(1200px 500px at 50% -200px, #2a1f4d 0%, transparent 70%);
+  }
+  main { width: 100%; max-width: 460px; padding: 28px 18px 40px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; }
+  .brand .star { color: var(--gold); font-size: 26px; }
+  .sub { color: var(--muted); margin: 4px 0 22px; font-size: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .title { display: flex; gap: 14px; }
+  .title img {
+    width: 104px; height: 150px; object-fit: cover; border-radius: 12px;
+    background: #1f1f2a; flex: none;
+  }
+  .title h1 { font-size: 19px; line-height: 1.3; margin: 2px 0 6px; }
+  .tag { color: var(--gold); font-size: 13px; font-weight: 600; }
+  .desc {
+    color: var(--muted); font-size: 14px; margin-top: 8px;
+    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .invite b { color: var(--gold); }
+  .code {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #0f0f16;
+    border: 1px dashed var(--line); font-weight: 800; font-size: 18px; word-break: break-all;
+  }
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+    border: 0; border-radius: 14px; padding: 14px 16px; font: inherit; font-weight: 700;
+    margin-top: 10px;
+  }
+  .primary { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #1b1400; }
+  .secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .small { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .copy {
+    border: 1px solid var(--line); background: transparent; color: var(--text);
+    border-radius: 10px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><span class="star">✦</span> Manga Hoshi</div>
+  <div class="sub">Манга, манхва и маньхуа на русском</div>
+
+  <section class="card title" id="title" hidden>
+    <img id="cover" alt="" referrerpolicy="no-referrer">
+    <div>
+      <div class="tag" id="type"></div>
+      <h1 id="name"></h1>
+      <div class="desc" id="desc"></div>
+    </div>
+  </section>
+
+  <section class="card invite" id="invite" hidden>
+    <div><b>Вас пригласили в Manga Hoshi!</b> Установите приложение и войдите —
+      приглашение засчитается само, если открыть эту ссылку ещё раз.
+      Или введите код вручную: Настройки → «Пригласить друга».</div>
+    <div class="code"><span id="code"></span><button class="copy" id="copy" type="button">Копировать</button></div>
+  </section>
+
+  <a class="btn primary" id="open" href="#">Открыть в приложении</a>
+  <a class="btn secondary" id="download"
+     href="https://github.com/PUO312/manga-hoshi-app/releases/latest/download/MangaHoshi.apk">Скачать приложение (Android)</a>
+  <div class="small" id="hint">
+    Приложение ставится файлом APK. Если телефон спросит — разрешите установку
+    из этого источника. Обновления приложение предложит само.
+  </div>
+  <div class="small" id="notAndroid" hidden>
+    Сейчас Manga Hoshi есть только для Android. Откройте эту ссылку на телефоне с Android.
+  </div>
+</main>
+<script>
+(function () {
+  var SUPABASE = 'https://ephkbdxtwydabsltxnse.supabase.co';
+  // Публичный ключ (тот же, что в приложении): только чтение открытых данных
+  var KEY = 'sb_publishable_ywUWyVJiGyb42YeNCDV9SA_ck6d-LUC';
+  var PACKAGE = 'com.example.manga_hoshi';
+
+  var q = new URLSearchParams(location.search);
+  var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var codeRe = /^[\p{L}\p{N}_-]{1,80}$/u;
+  var t = uuid.test(q.get('t') || '') ? q.get('t') : '';
+  var i = codeRe.test(q.get('i') || '') ? q.get('i') : '';
+  var noApp = q.get('noapp') === '1';
+  var android = /android/i.test(navigator.userAgent);
+
+  // Путь в приложении
+  var path = t ? 'title/' + t + (i ? '?i=' + encodeURIComponent(i) : '')
+           : i ? 'invite/' + encodeURIComponent(i) : '';
+  var appUrl = path ? 'mangahoshi://' + path : '';
+  var openUrl = appUrl;
+  if (android && path) {
+    // Chrome: есть приложение — откроет его, нет — вернёт сюда с noapp=1
+    var back = new URL(location.href);
+    back.searchParams.set('noapp', '1');
+    openUrl = 'intent://' + path + '#Intent;scheme=mangahoshi;package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(back.toString()) + ';end';
+  }
+
+  var open = document.getElementById('open');
+  if (openUrl) open.href = openUrl; else open.hidden = true;
+  if (!android) {
+    document.getElementById('notAndroid').hidden = false;
+    document.getElementById('hint').hidden = true;
+  }
+  if (noApp || !android) {
+    // Приложения нет — главная кнопка «Скачать»
+    open.className = 'btn secondary';
+    document.getElementById('download').className = 'btn primary';
+    open.parentNode.insertBefore(document.getElementById('download'), open);
+  }
+
+  if (i) {
+    document.getElementById('invite').hidden = false;
+    document.getElementById('code').textContent = i;
+    document.getElementById('copy').onclick = function () {
+      var b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(i) : Promise.reject())
+        .then(function () { b.textContent = 'Скопировано'; })
+        .catch(function () { b.textContent = 'Не вышло'; });
+    };
+  }
+
+  if (t) {
+    fetch(SUPABASE + '/rest/v1/mangas?select=title_ru,cover_url,description_ru,type,is_hidden&id=eq.' + t,
+      { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var m = rows && rows[0];
+        if (!m || m.is_hidden) return;
+        document.title = m.title_ru + ' — Manga Hoshi';
+        document.getElementById('name').textContent = m.title_ru;
+        document.getElementById('type').textContent = m.type || '';
+        document.getElementById('desc').textContent = (m.description_ru || '').trim();
+        var cover = m.cover_url || '';
+        if (/^https:\/\/uploads\.mangadex\.org\/covers\//.test(cover)) cover += '.512.jpg';
+        var img = document.getElementById('cover');
+        if (/^https:\/\//.test(cover)) img.src = cover; else img.hidden = true;
+        document.getElementById('title').hidden = false;
+      })
+      .catch(function () {});
+  }
+
+  // Сразу пробуем открыть приложение (один раз, не после возврата)
+  if (android && openUrl && !noApp) {
+    setTimeout(function () { location.href = openUrl; }, 350);
+  }
+})();
+</script>
+</body>
+</html>
