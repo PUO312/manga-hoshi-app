@@ -69,6 +69,13 @@
   .support { margin-top: 22px; display: block; }
   .tg { background: #2AABEE; color: #fff; }
   .mail { color: var(--gold); }
+  .about h2 { font-size: 17px; margin: 0 0 4px; }
+  .features { list-style: none; margin: 10px 0 0; padding: 0; }
+  .features li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
+  .features li span { flex: none; width: 22px; text-align: center; }
+  .features li b { color: var(--text); }
+  footer { margin-top: 18px; text-align: center; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--muted); }
   .ios summary { cursor: pointer; font-weight: 700; }
   .ios ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
   .ios li { margin-bottom: 8px; }
@@ -96,6 +103,20 @@
       приглашение засчитается само, если открыть эту ссылку ещё раз.
       Или введите код вручную: Настройки → «Пригласить друга».</div>
     <div class="code"><span id="code"></span><button class="copy" id="copy" type="button">Копировать</button></div>
+  </section>
+
+  <!-- О приложении: только на главной, не на ссылках «Поделиться» и приглашениях -->
+  <section class="card about" id="about">
+    <h2>Читалка манги в кармане</h2>
+    <div class="small" style="margin-top:0">Бесплатно, на русском, для Android и iPhone.</div>
+    <ul class="features">
+      <li><span>📚</span><div><b>Каталог</b> — манга, манхва и маньхуа: поиск, жанры, топы и подборки.</div></li>
+      <li><span>📖</span><div><b>Удобная читалка</b> — лентой или по страницам, настройки под себя, главы можно скачать.</div></li>
+      <li><span>🔖</span><div><b>Закладки и прогресс</b> — сохраняются в аккаунте и не теряются при смене телефона.</div></li>
+      <li><span>🔔</span><div><b>Новые главы</b> — уведомление, как только вышло продолжение.</div></li>
+      <li><span>💬</span><div><b>Комментарии и друзья</b> — обсуждайте главы, советуйте тайтлы, пишите друзьям.</div></li>
+      <li><span>🏆</span><div><b>Достижения</b> — серии дней чтения, статистика, итоги года и топ читателей.</div></li>
+    </ul>
   </section>
 
   <a class="btn primary" id="open" href="#">Открыть в приложении</a>
@@ -139,6 +160,12 @@
     <div class="small">Или на почту:
       <a class="mail" href="mailto:support.mangahoshi@gmail.com">support.mangahoshi@gmail.com</a></div>
   </section>
+
+  <footer>
+    <a href="privacy/">Политика конфиденциальности</a> ·
+    <a href="https://t.me/MangaHoshiBot?start=support">Поддержка</a>
+    <div>© Manga Hoshi</div>
+  </footer>
 </main>
 <script>
 (function () {
@@ -191,6 +218,8 @@
     (ios ? ipa : apk).className = 'btn primary';
     open.parentNode.insertBefore(document.getElementById('downloads'), open);
   }
+
+  if (t || i) document.getElementById('about').hidden = true;
 
   if (i) {
     document.getElementById('invite').hidden = false;

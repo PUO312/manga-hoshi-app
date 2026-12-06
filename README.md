@@ -2,7 +2,7 @@
 
 Читалка манги, манхвы и маньхуа для Android и iPhone.
 
-Сайт: **[puo312.github.io/manga-hoshi-app](https://puo312.github.io/manga-hoshi-app/)**
+Сайт: **[puo312.github.io/manga-hoshi-app](https://puo312.github.io/manga-hoshi-app/)** · [Политика конфиденциальности](https://puo312.github.io/manga-hoshi-app/privacy/)
 
 ## Скачать
 
