@@ -7,166 +7,157 @@
 <meta name="description" content="Manga Hoshi — читалка манги, манхвы и маньхуа на русском">
 <meta property="og:title" content="Manga Hoshi">
 <meta property="og:description" content="Читаю мангу в Manga Hoshi — присоединяйся!">
-<meta name="theme-color" content="#09090D">
+<meta name="theme-color" content="#090b14">
 <!--
-  Страница-посадка для ссылок «Поделиться тайтлом» и приглашений.
-  Исходник — web_landing/index.html в репозитории приложения; сборка на GitHub
-  кладёт её в публичный репозиторий manga-hoshi-app (GitHub Pages).
+  Главная сайта и страница-посадка для ссылок «Поделиться тайтлом» и приглашений.
+  Исходник — web_landing/ в репозитории приложения; сборка на GitHub
+  кладёт папку в публичный репозиторий manga-hoshi-app (GitHub Pages).
+  Общий вид и меню — style.css (как у privacy/).
     ?t=<id тайтла>  — показать тайтл и открыть его в приложении
     ?i=<код>        — приглашение друга (код = ID для друзей)
   Открывает mangahoshi://title/<id>?i=<код> или mangahoshi://invite/<код>;
   приложения нет — остаётся здесь с кнопкой «Скачать».
 -->
+<link rel="stylesheet" href="style.css">
 <style>
-  :root {
-    --bg: #09090D; --card: #15151D; --line: #262633; --text: #F2F2F7;
-    --muted: #A0A0B2; --gold: #FFC94D; --gold-dark: #E8A317; --pink: #FF8AC8;
+  .hero h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 6px; }
+  .features {
+    list-style: none; margin-top: 18px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    display: flex; justify-content: center;
-    background-image: radial-gradient(1200px 500px at 50% -200px, #2a1f4d 0%, transparent 70%);
+  .features li {
+    display: flex; gap: 12px; padding: 14px; border-radius: 16px;
+    background: var(--bg-secondary); border: 1px solid var(--border-color);
+    font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;
   }
-  main { width: 100%; max-width: 460px; padding: 28px 18px 40px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; }
-  .brand .star { color: var(--gold); font-size: 26px; }
-  .sub { color: var(--muted); margin: 4px 0 22px; font-size: 14px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    padding: 16px; margin-bottom: 14px;
-  }
-  .title { display: flex; gap: 14px; }
+  .features li span { flex: none; font-size: 1.3rem; line-height: 1.2; }
+  .features li b { color: var(--text-main); display: block; }
+  .get h2, .support h2 { font-size: 1.2rem; color: #e9d5ff; }
+  .title { display: flex; gap: 16px; }
   .title img {
-    width: 104px; height: 150px; object-fit: cover; border-radius: 12px;
-    background: #1f1f2a; flex: none;
+    width: 110px; height: 158px; object-fit: cover; border-radius: 14px;
+    background: var(--bg-secondary); flex: none;
   }
-  .title h1 { font-size: 19px; line-height: 1.3; margin: 2px 0 6px; }
-  .tag { color: var(--gold); font-size: 13px; font-weight: 600; }
+  .title h1 { font-size: 1.3rem; line-height: 1.3; margin: 2px 0 6px; }
+  .tag { color: var(--accent-gold); font-size: 0.85rem; font-weight: 600; }
   .desc {
-    color: var(--muted); font-size: 14px; margin-top: 8px;
+    color: var(--text-muted); font-size: 0.92rem; margin-top: 8px; line-height: 1.5;
     display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .invite b { color: var(--gold); }
+  .invite b { color: #fde68a; }
   .code {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #0f0f16;
-    border: 1px dashed var(--line); font-weight: 800; font-size: 18px; word-break: break-all;
+    margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg-secondary);
+    border: 1px dashed var(--border-color); font-weight: 800; font-size: 1.1rem; word-break: break-all;
   }
-  .btn {
-    display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
-    border: 0; border-radius: 14px; padding: 14px 16px; font: inherit; font-weight: 700;
-    margin-top: 10px;
-  }
-  .primary { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #1b1400; }
-  .secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
-  .small { font-size: 13px; color: var(--muted); margin-top: 10px; }
   .copy {
-    border: 1px solid var(--line); background: transparent; color: var(--text);
-    border-radius: 10px; padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer;
+    border: 1px solid var(--border-color); background: transparent; color: var(--text-main);
+    border-radius: 10px; padding: 6px 10px; font: inherit; font-size: 0.85rem; cursor: pointer;
   }
-  .support { margin-top: 22px; display: block; }
-  .tg { background: #2AABEE; color: #fff; }
-  .mail { color: var(--gold); }
-  .about h2 { font-size: 17px; margin: 0 0 4px; }
-  .features { list-style: none; margin: 10px 0 0; padding: 0; }
-  .features li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
-  .features li span { flex: none; width: 22px; text-align: center; }
-  .features li b { color: var(--text); }
-  footer { margin-top: 18px; text-align: center; font-size: 13px; color: var(--muted); }
-  footer a { color: var(--muted); }
-  .ios summary { cursor: pointer; font-weight: 700; }
-  .ios ol { margin: 10px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+  .ios summary { cursor: pointer; font-weight: 700; color: #e9d5ff; font-size: 1.05rem; }
+  .ios ol { margin: 12px 0 0 22px; color: var(--text-muted); font-size: 0.92rem; }
   .ios li { margin-bottom: 8px; }
-  .ios li b { color: var(--text); }
-  .ios a { color: var(--gold); }
-  [hidden] { display: none !important; }
+  .ios li b { color: #fde68a; }
 </style>
 </head>
 <body>
-<main>
-  <div class="brand"><span class="star">✦</span> Manga Hoshi</div>
-  <div class="sub">Манга, манхва и маньхуа на русском</div>
+<div class="container">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <div class="star-badge">✦</div>
+      <div>
+        <div class="brand-title">Manga Hoshi</div>
+        <div class="brand-sub">Манга, манхва и маньхуа на русском</div>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Меню">
+      <a class="active" href="./">Главная</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+  </header>
 
-  <section class="card title" id="title" hidden>
-    <img id="cover" alt="" referrerpolicy="no-referrer">
-    <div>
-      <div class="tag" id="type"></div>
-      <h1 id="name"></h1>
-      <div class="desc" id="desc"></div>
-    </div>
-  </section>
+  <main>
+    <section class="card title" id="title" hidden>
+      <img id="cover" alt="" referrerpolicy="no-referrer">
+      <div>
+        <div class="tag" id="type"></div>
+        <h1 id="name"></h1>
+        <div class="desc" id="desc"></div>
+      </div>
+    </section>
 
-  <section class="card invite" id="invite" hidden>
-    <div><b>Вас пригласили в Manga Hoshi!</b> Установите приложение и войдите —
-      приглашение засчитается само, если открыть эту ссылку ещё раз.
-      Или введите код вручную: Настройки → «Пригласить друга».</div>
-    <div class="code"><span id="code"></span><button class="copy" id="copy" type="button">Копировать</button></div>
-  </section>
+    <section class="card invite" id="invite" hidden>
+      <div><b>Вас пригласили в Manga Hoshi!</b> Установите приложение и войдите —
+        приглашение засчитается само, если открыть эту ссылку ещё раз.
+        Или введите код вручную: Настройки → «Пригласить друга».</div>
+      <div class="code"><span id="code"></span><button class="copy" id="copy" type="button">Копировать</button></div>
+    </section>
 
-  <!-- О приложении: только на главной, не на ссылках «Поделиться» и приглашениях -->
-  <section class="card about" id="about">
-    <h2>Читалка манги в кармане</h2>
-    <div class="small" style="margin-top:0">Бесплатно, на русском, для Android и iPhone.</div>
-    <ul class="features">
-      <li><span>📚</span><div><b>Каталог</b> — манга, манхва и маньхуа: поиск, жанры, топы и подборки.</div></li>
-      <li><span>📖</span><div><b>Удобная читалка</b> — лентой или по страницам, настройки под себя, главы можно скачать.</div></li>
-      <li><span>🔖</span><div><b>Закладки и прогресс</b> — сохраняются в аккаунте и не теряются при смене телефона.</div></li>
-      <li><span>🔔</span><div><b>Новые главы</b> — уведомление, как только вышло продолжение.</div></li>
-      <li><span>💬</span><div><b>Комментарии и друзья</b> — обсуждайте главы, советуйте тайтлы, пишите друзьям.</div></li>
-      <li><span>🏆</span><div><b>Достижения</b> — серии дней чтения, статистика, итоги года и топ читателей.</div></li>
-    </ul>
-  </section>
+    <!-- О приложении: только на главной, не на ссылках «Поделиться» и приглашениях -->
+    <section class="card hero" id="about">
+      <h1 class="gradient">Читалка манги в кармане</h1>
+      <div class="muted">Бесплатно, на русском, для Android и iPhone.</div>
+      <ul class="features">
+        <li><span>📚</span><div><b>Каталог</b>Манга, манхва и маньхуа: поиск, жанры, топы и подборки.</div></li>
+        <li><span>📖</span><div><b>Удобная читалка</b>Лентой или по страницам, настройки под себя, главы можно скачать.</div></li>
+        <li><span>🔖</span><div><b>Закладки и прогресс</b>Сохраняются в аккаунте и не теряются при смене телефона.</div></li>
+        <li><span>🔔</span><div><b>Новые главы</b>Уведомление, как только вышло продолжение.</div></li>
+        <li><span>💬</span><div><b>Комментарии и друзья</b>Обсуждайте главы, советуйте тайтлы, пишите друзьям.</div></li>
+        <li><span>🏆</span><div><b>Достижения</b>Серии дней чтения, статистика, итоги года и топ читателей.</div></li>
+      </ul>
+    </section>
 
-  <a class="btn primary" id="open" href="#">Открыть в приложении</a>
-  <div id="downloads">
-    <a class="btn secondary" id="download"
-       href="https://github.com/PUO312/manga-hoshi-app/releases/latest/download/MangaHoshi.apk">Скачать для Android (APK)</a>
-    <a class="btn secondary" id="downloadIos"
-       href="https://github.com/PUO312/manga-hoshi-app/releases/download/ios-latest/MangaHoshi.ipa">Скачать для iPhone (.ipa)</a>
-  </div>
-  <div class="small" id="hint">
-    Android: приложение ставится файлом APK. Если телефон спросит — разрешите
-    установку из этого источника. Обновления приложение предложит само.
-  </div>
+    <section class="card get">
+      <h2>Скачать</h2>
+      <a class="btn primary" id="open" href="#">Открыть в приложении</a>
+      <div id="downloads">
+        <a class="btn secondary" id="download"
+           href="https://github.com/PUO312/manga-hoshi-app/releases/latest/download/MangaHoshi.apk">Скачать для Android (APK)</a>
+        <a class="btn secondary" id="downloadIos"
+           href="https://github.com/PUO312/manga-hoshi-app/releases/download/ios-latest/MangaHoshi.ipa">Скачать для iPhone (.ipa)</a>
+      </div>
+      <div class="small" id="hint">
+        Android: приложение ставится файлом APK. Если телефон спросит — разрешите
+        установку из этого источника. Обновления приложение предложит само.
+      </div>
+    </section>
 
-  <!-- iPhone: неподписанный .ipa (сборка Codemagic), ставится через Sideloadly -->
-  <details class="card ios" id="iosHelp">
-    <summary>Как установить на iPhone</summary>
-    <ol>
-      <li>Понадобится <b>компьютер</b> (Windows или Mac) и кабель для iPhone.
-        Скачайте файл <b>MangaHoshi.ipa</b> кнопкой выше — на компьютер.</li>
-      <li>Установите <a href="https://sideloadly.io" rel="noopener">Sideloadly</a>.
-        На Windows ещё нужны iTunes и iCloud — с сайта Apple, не из Microsoft Store.</li>
-      <li>Подключите iPhone к компьютеру и на телефоне нажмите <b>«Доверять»</b>.</li>
-      <li>Перетащите MangaHoshi.ipa в Sideloadly, введите свой Apple ID и нажмите
-        <b>Start</b>. Apple ID нужен, чтобы подписать приложение, — Manga Hoshi его не видит.</li>
-      <li>На iPhone: <b>Настройки → Основные → VPN и управление устройством</b> →
-        ваш Apple ID → <b>Доверять</b>.</li>
-      <li>iOS 16 и новее: <b>Настройки → Конфиденциальность и безопасность →
-        Режим разработчика</b> → включить и перезагрузить телефон.</li>
-    </ol>
-    <div class="small">С бесплатным Apple ID приложение работает 7 дней — потом
-      установите его так же ещё раз (закладки и прогресс сохранятся в аккаунте).
-      Новая версия — так же: скачайте свежий .ipa и поставьте поверх.</div>
-  </details>
+    <!-- iPhone: неподписанный .ipa (сборка Codemagic), ставится через Sideloadly -->
+    <details class="card ios" id="iosHelp">
+      <summary>Как установить на iPhone</summary>
+      <ol>
+        <li>Понадобится <b>компьютер</b> (Windows или Mac) и кабель для iPhone.
+          Скачайте файл <b>MangaHoshi.ipa</b> кнопкой выше — на компьютер.</li>
+        <li>Установите <a href="https://sideloadly.io" rel="noopener">Sideloadly</a>.
+          На Windows ещё нужны iTunes и iCloud — с сайта Apple, не из Microsoft Store.</li>
+        <li>Подключите iPhone к компьютеру и на телефоне нажмите <b>«Доверять»</b>.</li>
+        <li>Перетащите MangaHoshi.ipa в Sideloadly, введите свой Apple ID и нажмите
+          <b>Start</b>. Apple ID нужен, чтобы подписать приложение, — Manga Hoshi его не видит.</li>
+        <li>На iPhone: <b>Настройки → Основные → VPN и управление устройством</b> →
+          ваш Apple ID → <b>Доверять</b>.</li>
+        <li>iOS 16 и новее: <b>Настройки → Конфиденциальность и безопасность →
+          Режим разработчика</b> → включить и перезагрузить телефон.</li>
+      </ol>
+      <div class="small">С бесплатным Apple ID приложение работает 7 дней — потом
+        установите его так же ещё раз (закладки и прогресс сохранятся в аккаунте).
+        Новая версия — так же: скачайте свежий .ipa и поставьте поверх.</div>
+    </details>
 
-  <!-- Поддержка: эту страницу можно указать как Support URL в магазинах -->
-  <section class="card support" id="support">
-    <b>Поддержка</b>
-    <div class="small">Нашли ошибку, битую главу или есть вопрос — напишите нам, ответим.</div>
-    <a class="btn tg" href="https://t.me/MangaHoshiBot?start=support">Написать в Telegram</a>
-    <div class="small">Или на почту:
-      <a class="mail" href="mailto:support.mangahoshi@gmail.com">support.mangahoshi@gmail.com</a></div>
-  </section>
+    <!-- Поддержка: эту страницу можно указать как Support URL в магазинах -->
+    <section class="card support" id="support">
+      <h2>Поддержка</h2>
+      <div class="muted">Нашли ошибку, битую главу или есть вопрос — напишите нам, ответим.</div>
+      <a class="btn tg" href="https://t.me/MangaHoshiBot?start=support">Написать в Telegram</a>
+      <div class="small">Или на почту:
+        <a href="mailto:support.mangahoshi@gmail.com">support.mangahoshi@gmail.com</a></div>
+    </section>
+  </main>
 
-  <footer>
-    <a href="privacy/">Политика конфиденциальности</a> ·
-    <a href="https://t.me/MangaHoshiBot?start=support">Поддержка</a>
-    <div>© Manga Hoshi</div>
+  <footer class="footer">
+    Manga Hoshi • <a href="privacy/">Политика конфиденциальности</a> •
+    <a href="mailto:support.mangahoshi@gmail.com">support.mangahoshi@gmail.com</a>
   </footer>
-</main>
+</div>
 <script>
 (function () {
   var SUPABASE = 'https://ephkbdxtwydabsltxnse.supabase.co';
