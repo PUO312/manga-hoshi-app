@@ -239,7 +239,7 @@
     </details>
 
     <!-- Windows: установщик без платной подписи — SmartScreen предупреждает -->
-    <details class="card" id="winHelp">
+    <details class="card ios" id="winHelp">
       <summary>Как установить на компьютер (Windows)</summary>
       <ol>
         <li>Скачайте <b>MangaHoshi-Setup.exe</b> кнопкой «Скачать для Windows»
@@ -342,7 +342,6 @@
   if (windows) {
     document.getElementById('hint').hidden = true;
     document.getElementById('hintWin').hidden = false;
-    document.getElementById('winHelp').open = true;
   }
   if (android) {
     // На Android iPhone-версия не нужна
