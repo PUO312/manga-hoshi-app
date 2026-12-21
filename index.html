@@ -213,10 +213,9 @@
         установку из этого источника. Обновления приложение предложит само.
       </div>
       <div class="small" id="hintWin" hidden>
-        Windows 10 и 11: скачайте установщик и запустите. Если Windows покажет
-        «Система Windows защитила ваш компьютер» — нажмите «Подробнее» →
-        «Выполнить в любом случае» (так бывает с программами без платной
-        подписи). Обновления приложение поставит само.
+        Windows 10 и 11: скачайте установщик и запустите. Если появится синее
+        окно «Windows protected your PC» — это нормально, как установить,
+        смотрите ниже. Обновления приложение поставит само.
       </div>
     </section>
 
@@ -237,6 +236,29 @@
       <div class="small">Аккаунт, закладки, прогресс и настройки — те же, что в
         приложении. Обновлять ничего не нужно: вышла новая версия — сайт сам
         предложит «Обновить». Пуш-уведомлений и скачивания глав в веб-версии нет.</div>
+    </details>
+
+    <!-- Windows: установщик без платной подписи — SmartScreen предупреждает -->
+    <details class="card" id="winHelp">
+      <summary>Как установить на компьютер (Windows)</summary>
+      <ol>
+        <li>Скачайте <b>MangaHoshi-Setup.exe</b> кнопкой «Скачать для Windows»
+          и запустите его.</li>
+        <li>Появится синее окно <b>«Windows protected your PC»</b>
+          («Система Windows защитила ваш компьютер»). Нажмите
+          <b>«More info»</b> («Подробнее») — под текстом.</li>
+        <li>Появится кнопка <b>«Run anyway»</b> («Выполнить в любом случае»)
+          — нажмите её.</li>
+        <li>На вопрос «Разрешить этому приложению вносить изменения?» ответьте
+          <b>«Да»</b> — программа ставится в Program Files.</li>
+        <li>Дальше «Установить» — и Manga Hoshi появится в меню «Пуск»
+          (и на рабочем столе, если отметили галочку).</li>
+      </ol>
+      <div class="small">Почему Windows предупреждает: у программы нет платной
+        подписи Microsoft, и Windows пока её «не знает». Файл скачивается
+        с официальной страницы Manga Hoshi на GitHub. Новые версии
+        приложение предложит само: «Обновить» — и оно переустановится
+        и откроется снова, вход и закладки сохранятся.</div>
     </details>
 
     <!-- iPhone: неподписанный .ipa (сборка Codemagic), ставится через Sideloadly -->
@@ -313,10 +335,14 @@
   var windows = !android && !ios && /Windows/.test(navigator.userAgent);
   var ipa = document.getElementById('downloadIos');
   var iosHelp = document.getElementById('iosHelp');
-  if (android || ios) win.hidden = true;
+  if (android || ios) {
+    win.hidden = true;
+    document.getElementById('winHelp').hidden = true;
+  }
   if (windows) {
     document.getElementById('hint').hidden = true;
     document.getElementById('hintWin').hidden = false;
+    document.getElementById('winHelp').open = true;
   }
   if (android) {
     // На Android iPhone-версия не нужна
