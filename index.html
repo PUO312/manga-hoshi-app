@@ -311,6 +311,8 @@
   var codeRe = /^[\p{L}\p{N}_-]{1,80}$/u;
   var t = uuid.test(q.get('t') || '') ? q.get('t') : '';
   var i = codeRe.test(q.get('i') || '') ? q.get('i') : '';
+  // Подборка читателя
+  var c = !t && uuid.test(q.get('c') || '') ? q.get('c') : '';
   var noApp = q.get('noapp') === '1';
   var android = /android/i.test(navigator.userAgent);
   // iPad с iPadOS 13+ называет себя Mac — отличаем по сенсорному экрану
@@ -318,7 +320,7 @@
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
   // Путь в приложении
-  var path = t ? 'title/' + t + (i ? '?i=' + encodeURIComponent(i) : '')
+  var path = t || c ? (t ? 'title/' + t : 'collection/' + c) + (i ? '?i=' + encodeURIComponent(i) : '')
            : i ? 'invite/' + encodeURIComponent(i) : '';
   var appUrl = path ? 'mangahoshi://' + path : '';
   var openUrl = appUrl;
@@ -330,10 +332,10 @@
       ';S.browser_fallback_url=' + encodeURIComponent(back.toString()) + ';end';
   }
 
-  // Веб-версия: тот же тайтл и тот же код приглашения
-  if (t || i) {
+  // Веб-версия: тот же тайтл или подборка и тот же код приглашения
+  if (t || c || i) {
     document.getElementById('openWeb').href = 'https://app.mangahoshi.net/' +
-      (t ? 'manga/' + t : '') + (i ? '?i=' + encodeURIComponent(i) : '');
+      (t ? 'manga/' + t : c ? 'collection/' + c : '') + (i ? '?i=' + encodeURIComponent(i) : '');
   }
 
   var open = document.getElementById('open');
@@ -367,7 +369,7 @@
     open.parentNode.insertBefore(document.getElementById('downloads'), open);
   }
 
-  if (t || i) {
+  if (t || c || i) {
     document.getElementById('about').hidden = true;
     document.getElementById('gallery').hidden = true;
     // Скрытые видео не качаем
@@ -399,6 +401,28 @@
         document.getElementById('type').textContent = m.type || '';
         document.getElementById('desc').textContent = (m.description_ru || '').trim();
         var cover = m.cover_url || '';
+        if (/^https:\/\/uploads\.mangadex\.org\/covers\//.test(cover)) cover += '.512.jpg';
+        var img = document.getElementById('cover');
+        if (/^https:\/\//.test(cover)) img.src = cover; else img.hidden = true;
+        document.getElementById('title').hidden = false;
+      })
+      .catch(function () {});
+  }
+
+  if (c) {
+    fetch(SUPABASE + '/rest/v1/rpc/get_collections',
+      { method: 'POST', body: JSON.stringify({ p_id: c }),
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var x = rows && rows[0];
+        if (!x) return;
+        document.title = x.title + ' — Manga Hoshi';
+        document.getElementById('name').textContent = x.title;
+        document.getElementById('type').textContent =
+          'Подборка от ' + x.username + ' · тайтлов: ' + x.titles_count;
+        document.getElementById('desc').textContent = (x.description || '').trim();
+        var cover = (x.covers || [])[0] || '';
         if (/^https:\/\/uploads\.mangadex\.org\/covers\//.test(cover)) cover += '.512.jpg';
         var img = document.getElementById('cover');
         if (/^https:\/\//.test(cover)) img.src = cover; else img.hidden = true;
