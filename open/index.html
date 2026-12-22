@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manga Hoshi</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Manga Hoshi — читалка манги, манхвы и маньхуа на русском">
+<meta property="og:title" content="Manga Hoshi">
+<meta property="og:description" content="Откройте и читайте на русском — в приложении или прямо на сайте">
+<meta property="og:image" content="https://mangahoshi.net/favicon-192.png">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b14">
+<!--
+  Ссылки «Поделиться»: ?t=<id тайтла> или ?c=<id подборки>, &i=<код друга>.
+  Страница сама решает, где открыть:
+    Android   — приложение, а если его нет — тот же тайтл на сайте;
+                приложение с проверкой домена (/.well-known/assetlinks.json)
+                открывается сразу, без этой страницы;
+    iPhone    — узнать, стоит ли приложение, нельзя: спрашиваем один раз;
+    компьютер — веб-версии там нет: карточка и «Скачать».
+  Выбор хранится в этом браузере (hoshi_open: app | web).
+-->
+<link rel="stylesheet" href="/style.css">
+<style>
+  .container { max-width: 520px; }
+  .title { display: flex; gap: 16px; }
+  .title img { width: 110px; height: 158px; object-fit: cover; border-radius: 14px; background: var(--bg-secondary); flex: none; }
+  .title h1 { font-size: 1.3rem; line-height: 1.3; margin: 2px 0 6px; overflow-wrap: anywhere; }
+  .tag { color: var(--accent-gold); font-size: 0.85rem; font-weight: 600; }
+  .desc { color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .where { font-size: 1.15rem; color: #e9d5ff; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <div class="star-badge">✦</div>
+      <div>
+        <div class="brand-title">Manga Hoshi</div>
+        <div class="brand-sub">Манга, манхва и маньхуа на русском</div>
+      </div>
+    </a>
+  </header>
+  <main>
+    <section class="card title" id="title" hidden>
+      <img id="cover" alt="">
+      <div>
+        <div class="tag" id="type"></div>
+        <h1 id="name"></h1>
+        <div class="desc" id="desc"></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2 class="where" id="where">Где открыть?</h2>
+      <a class="btn web" id="web" href="https://app.mangahoshi.net/">Читать на сайте</a>
+      <a class="btn secondary" id="app" href="#">Открыть в приложении</a>
+      <a class="btn primary" id="get" href="/" hidden>Скачать приложение</a>
+      <div class="small" id="note"></div>
+    </section>
+  </main>
+</div>
+<script>
+(function () {
+  var SUPABASE = 'https://ephkbdxtwydabsltxnse.supabase.co';
+  // Публичный ключ (тот же, что в приложении): только чтение открытых данных
+  var KEY = 'sb_publishable_ywUWyVJiGyb42YeNCDV9SA_ck6d-LUC';
+  var PACKAGE = 'com.mangahoshi.app'; // applicationId в android/app/build.gradle.kts
+  var CHOICE = 'hoshi_open';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var q = new URLSearchParams(location.search);
+  var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var t = uuid.test(q.get('t') || '') ? q.get('t') : '';
+  var c = !t && uuid.test(q.get('c') || '') ? q.get('c') : '';
+  var i = /^[\p{L}\p{N}_-]{1,80}$/u.test(q.get('i') || '') ? q.get('i') : '';
+  if (!t && !c) { location.replace('/' + (i ? '?i=' + encodeURIComponent(i) : '')); return; }
+
+  var android = /android/i.test(navigator.userAgent);
+  // iPad с iPadOS 13+ называет себя Mac — отличаем по сенсорному экрану
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var code = i ? '?i=' + encodeURIComponent(i) : '';
+  var path = (t ? 'title/' + t : 'collection/' + c) + code;
+  var webUrl = 'https://app.mangahoshi.net/' + (t ? 'manga/' + t : 'collection/' + c) + code;
+  // Android: приложения нет — браузер сам откроет сайт
+  var appUrl = android
+    ? 'intent://' + path + '#Intent;scheme=mangahoshi;package=' + PACKAGE +
+      ';S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end'
+    : 'mangahoshi://' + path;
+
+  function saved() { try { return localStorage.getItem(CHOICE); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(CHOICE, v); } catch (e) { /* частный режим */ } }
+  // ?choose=1 — показать выбор снова
+  var choice = q.get('choose') === '1' ? null : saved();
+
+  $('web').href = webUrl;
+  $('app').href = appUrl;
+  $('web').onclick = function () { save('web'); };
+  $('app').onclick = function () { save('app'); };
+
+  if (android || ios) {
+    if (choice === 'web') { location.replace(webUrl); return; }
+    if (android) {
+      if (q.get('choose') !== '1') setTimeout(function () { location.href = appUrl; }, 50);
+      $('note').textContent = 'Не открылось само — выберите. Выбор запомним для следующих ссылок.';
+    } else {
+      if (choice === 'app') setTimeout(function () { location.href = appUrl; }, 50);
+      $('note').textContent = 'Выбор запомним — следующие ссылки откроются сразу. ' +
+        'Если читаете с иконки на экране «Домой»: iPhone не умеет открывать ссылки прямо в ней. ' +
+        'Скопируйте ссылку и вставьте её в поиск каталога.';
+    }
+  } else {
+    $('web').hidden = $('app').hidden = true;
+    $('get').hidden = false;
+    $('where').textContent = 'Читайте в приложении';
+    $('note').textContent = 'На компьютере Manga Hoshi работает как приложение для Windows. ' +
+      'На телефоне эта же ссылка откроет тайтл сразу.';
+  }
+
+  // Карточку грузим, только если остались на странице
+  setTimeout(function () { if (!document.hidden) card(); }, android || choice === 'app' ? 1200 : 0);
+
+  function show(name, type, desc, cover) {
+    document.title = name + ' — Manga Hoshi';
+    $('name').textContent = name;
+    $('type').textContent = type;
+    $('desc').textContent = (desc || '').trim();
+    if (/^https:\/\/uploads\.mangadex\.org\/covers\//.test(cover)) cover += '.512.jpg';
+    var img = $('cover');
+    img.onerror = function () { img.hidden = true; };
+    // Сайты-источники чужим страницам обложки не отдают — через наш прокси,
+    // как на app.mangahoshi.net (он пускает по Origin, поэтому crossOrigin)
+    if (/^https:\/\/([a-z0-9-]+\.)*(mangadex\.org|mangalib\.me|cdnlibs\.org|remanga\.org|senkuro\.(com|net)|mangabuff\.ru|mangapoisk\.net|readmanga\.me|one-way\.work)\//.test(cover)) {
+      img.crossOrigin = 'anonymous';
+      cover = 'https://proxy.mangahoshi.net/?url=' + encodeURIComponent(cover);
+    }
+    if (/^https:\/\//.test(cover)) img.src = cover; else img.hidden = true;
+    $('title').hidden = false;
+  }
+  function ask(url, body) {
+    var headers = { apikey: KEY, Authorization: 'Bearer ' + KEY };
+    if (body) headers['Content-Type'] = 'application/json';
+    return fetch(SUPABASE + '/rest/v1/' + url, { method: body ? 'POST' : 'GET', headers: headers, body: body })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) { return rows && rows[0]; });
+  }
+  function card() {
+    (t
+      ? ask('mangas?select=title_ru,cover_url,description_ru,type,is_hidden&id=eq.' + t).then(function (m) {
+          if (m && !m.is_hidden) show(m.title_ru, m.type || '', m.description_ru, m.cover_url || '');
+        })
+      : ask('rpc/get_collections', JSON.stringify({ p_id: c })).then(function (x) {
+          if (x) show(x.title, 'Подборка от ' + x.username + ' · тайтлов: ' + x.titles_count, x.description, (x.covers || [])[0] || '');
+        })
+    ).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
