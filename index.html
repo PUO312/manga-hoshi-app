@@ -328,6 +328,12 @@
       ';S.browser_fallback_url=' + encodeURIComponent(back.toString()) + ';end';
   }
 
+  // Веб-версия: тот же тайтл и тот же код приглашения
+  if (t || i) {
+    document.getElementById('openWeb').href = 'https://app.mangahoshi.net/' +
+      (t ? 'manga/' + t : '') + (i ? '?i=' + encodeURIComponent(i) : '');
+  }
+
   var open = document.getElementById('open');
   if (openUrl) open.href = openUrl; else open.hidden = true;
   var apk = document.getElementById('download');
