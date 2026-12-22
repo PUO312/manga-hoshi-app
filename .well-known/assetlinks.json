@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mangahoshi.app",
+      "sha256_cert_fingerprints": [
+        "F9:CE:19:71:BA:B4:06:8A:2A:1C:10:C9:41:64:26:D4:3D:8D:C5:D7:DE:3F:0B:2C:58:A5:67:E8:F2:D6:38:DB"
+      ]
+    }
+  }
+]
