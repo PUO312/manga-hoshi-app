@@ -304,7 +304,7 @@
   var SUPABASE = 'https://ephkbdxtwydabsltxnse.supabase.co';
   // Публичный ключ (тот же, что в приложении): только чтение открытых данных
   var KEY = 'sb_publishable_ywUWyVJiGyb42YeNCDV9SA_ck6d-LUC';
-  var PACKAGE = 'com.example.manga_hoshi';
+  var PACKAGE = 'com.mangahoshi.app';
 
   var q = new URLSearchParams(location.search);
   var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -313,6 +313,11 @@
   var i = codeRe.test(q.get('i') || '') ? q.get('i') : '';
   // Подборка читателя
   var c = !t && uuid.test(q.get('c') || '') ? q.get('c') : '';
+  // Старые ссылки на тайтл и подборку: где открыть, решает open/
+  if (t || c) {
+    location.replace('/open/?' + (t ? 't=' + t : 'c=' + c) + (i ? '&i=' + encodeURIComponent(i) : ''));
+    return;
+  }
   var noApp = q.get('noapp') === '1';
   var android = /android/i.test(navigator.userAgent);
   // iPad с iPadOS 13+ называет себя Mac — отличаем по сенсорному экрану
