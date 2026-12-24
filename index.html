@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Manga Hoshi</title>
+<title>Manga Hoshi: манга, манхва и маньхуа на русском</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Manga Hoshi — читалка манги, манхвы и маньхуа на русском">
-<meta property="og:title" content="Manga Hoshi">
-<meta property="og:description" content="Читаю мангу в Manga Hoshi — присоединяйся!">
+<meta property="og:title" content="Manga Hoshi: читай под звёздами">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mangahoshi.net/">
+<meta property="og:image" content="https://mangahoshi.net/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Манга, манхва и маньхуа на русском. Бесплатно, для Android, iPhone и Windows.">
 <meta name="theme-color" content="#090b14">
 <!--
   Главная сайта и страница-посадка для ссылок «Поделиться тайтлом» и приглашений.
@@ -23,18 +29,78 @@
 -->
 <link rel="stylesheet" href="style.css">
 <style>
-  .hero h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 6px; }
-  .features {
-    list-style: none; margin-top: 18px;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+  @font-face {
+    font-family: 'Dela Gothic One'; font-display: swap; src: url(fonts/DelaGothicOne-cyrillic.woff2) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
   }
-  .features li {
-    display: flex; gap: 12px; padding: 14px; border-radius: 16px;
-    background: var(--bg-secondary); border: 1px solid var(--border-color);
-    font-size: 0.92rem; color: var(--text-muted); line-height: 1.5;
+  @font-face {
+    font-family: 'Dela Gothic One'; font-display: swap; src: url(fonts/DelaGothicOne-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+2000-206F;
   }
-  .features li span { flex: none; font-size: 1.3rem; line-height: 1.2; }
-  .features li b { color: var(--text-main); display: block; }
+  body { background: linear-gradient(#120b33, #1a1147 420px, #0e0f17 1100px); padding-top: 0; overflow-x: hidden; }
+  .topbar {
+    background: none; border: 0; box-shadow: none; backdrop-filter: none; border-radius: 0;
+    flex-wrap: nowrap; margin: 0; padding: 14px 4px; position: relative; z-index: 2;
+  }
+  .topbar .brand img { width: 40px; height: 40px; object-fit: contain; }
+  .topbar .links { display: flex; gap: 18px; font-size: 0.92rem; font-weight: 600; }
+  .topbar .links a { color: #cfc8f5; }
+  .topbar .brand-title { white-space: nowrap; }
+  @media (max-width: 359px) { .topbar .links a:last-child { display: none; } }
+  .btn.primary {
+    background: linear-gradient(135deg, #ffdf85, #f5c451 55%, #d99b26); color: #15131f;
+    box-shadow: 0 10px 30px rgba(245, 196, 81, 0.32);
+  }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* ---- Первый экран: ночное небо, Хоши и одна главная кнопка ---- */
+  .hero { position: relative; text-align: center; padding: 4px 0 138px; margin-bottom: 26px; }
+  .hero > * { position: relative; }
+  .hero .sky {
+    position: absolute; top: -70px; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+    z-index: -1; overflow: hidden; pointer-events: none;
+  }
+  .sky svg { position: absolute; }
+  .sky .stars { inset: 0; width: 100%; height: 100%; }
+  .sky .city { left: 0; bottom: 0; width: 100%; height: 130px; }
+  .sky .moon { right: 7%; top: 96px; width: 74px; height: 74px; }
+  .sky .fall {
+    position: absolute; left: 88%; top: 60px; width: 150px; height: 3px; border-radius: 3px; opacity: 0;
+    background: linear-gradient(90deg, #fff6dc, transparent); transform: rotate(-32deg);
+    animation: fall 7s 1.5s infinite;
+  }
+  @keyframes fall { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 12%, 100% { opacity: 0; translate: -620px 390px; } }
+  .hero .mascot { display: block; width: min(54vw, 250px); height: auto; margin: 0 auto -10px;
+    -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+  .hero h1 {
+    font-family: 'Dela Gothic One', 'Segoe UI', sans-serif; font-weight: 400; line-height: 1.08;
+    font-size: clamp(1.9rem, 9.4vw, 4rem); text-wrap: balance;
+  }
+  .hero h1 span { color: #f5c451; display: block; }
+  .hero .lead { color: #d9d4f7; margin: 12px auto 18px; font-size: 1.05rem; line-height: 1.5; max-width: 30em; }
+  .cta { max-width: 400px; margin: 0 auto; }
+  .cta .btn.primary { font-size: 1.12rem; padding: 17px 18px; border-radius: 18px; }
+  .cta .alt { display: inline-block; margin-top: 14px; padding: 6px 10px; font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .cta .note { color: #b9b2e0; font-size: 0.88rem; line-height: 1.5; margin-top: 8px; }
+  .inapp {
+    text-align: left; margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 0.92rem; line-height: 1.5;
+    background: #2a1f5c; border: 1px solid rgba(245, 196, 81, 0.5); color: #fff;
+  }
+  @media (min-width: 820px) {
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; column-gap: 30px; align-items: center; text-align: left; padding: 46px 0 150px; }
+    .hero .mascot { grid-column: 2; grid-row: 1 / 4; width: 100%; max-width: 350px; }
+    .hero h1 { align-self: end; font-size: 3.1rem; }
+    .hero .lead { margin: 14px 0 20px; }
+    .cta { margin: 0; align-self: start; width: 100%; }
+    .cta .alt { padding-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sky .fall { animation: none; } }
+
+  .features { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px 28px; padding: 10px 6px 30px; }
+  .features li { display: flex; gap: 14px; color: var(--text-muted); font-size: 0.96rem; line-height: 1.5; }
+  @media (min-width: 820px) { .features { grid-template-columns: 1fr 1fr; } }
+  .features svg { flex: none; width: 30px; height: 30px; margin-top: 2px; fill: none; stroke: #f5c451; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .features b { display: block; color: var(--text-main); font-size: 1.05rem; }
   .gallery h2 { font-size: 1.2rem; color: #e9d5ff; }
   /* Лента экранов: листается пальцем, на компьютере — колёсиком/полосой */
   .shots {
@@ -58,9 +124,9 @@
   /* На телефоне листают пальцем — стрелки не нужны */
   @media (hover: none) { .shots-nav { display: none; } }
   .shot { flex: none; width: 220px; scroll-snap-align: start; margin: 0; }
-  .shot video, .shot img { -webkit-user-drag: none; }
-  .shot video, .shot img {
-    display: block; width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover;
+  .shot img { -webkit-user-drag: none; }
+  .shot img {
+    display: block; height: auto; width: 100%; aspect-ratio: 540 / 1169; object-fit: cover;
     border-radius: 22px; background: var(--bg-secondary);
     border: 1px solid var(--border-color); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   }
@@ -102,15 +168,12 @@
 <div class="container">
   <header class="topbar">
     <a class="brand" href="./">
-      <div class="star-badge">✦</div>
-      <div>
-        <div class="brand-title">Manga Hoshi</div>
-        <div class="brand-sub">Манга, манхва и маньхуа на русском</div>
-      </div>
+      <img src="media/ui/head.webp" width="40" height="40" alt="">
+      <div class="brand-title">Manga Hoshi</div>
     </a>
-    <nav class="nav" aria-label="Меню">
-      <a class="active" href="./">Главная</a>
-      <a href="privacy/">Privacy</a>
+    <nav class="links" aria-label="Меню">
+      <a href="#get">Скачать</a>
+      <a href="#support">Поддержка</a>
     </nav>
   </header>
 
@@ -131,27 +194,29 @@
       <div class="code"><span id="code"></span><button class="copy" id="copy" type="button">Копировать</button></div>
     </section>
 
-    <!-- О приложении: только на главной, не на ссылках «Поделиться» и приглашениях -->
-    <section class="card hero" id="about">
-      <h1 class="gradient">Читалка манги в кармане</h1>
-      <div class="muted">Бесплатно, на русском, для Android и iPhone.</div>
-      <ul class="features">
-        <li><span>📚</span><div><b>Каталог</b>Манга, манхва и маньхуа: поиск, жанры, топы и подборки.</div></li>
-        <li><span>📖</span><div><b>Удобная читалка</b>Лентой или по страницам, настройки под себя, главы можно скачать.</div></li>
-        <li><span>🔖</span><div><b>Закладки и прогресс</b>Сохраняются в аккаунте и не теряются при смене телефона.</div></li>
-        <li><span>🔔</span><div><b>Новые главы</b>Уведомление, как только вышло продолжение.</div></li>
-        <li><span>💬</span><div><b>Комментарии и друзья</b>Обсуждайте главы, советуйте тайтлы, пишите друзьям.</div></li>
-        <li><span>🏆</span><div><b>Достижения</b>Серии дней чтения, статистика, итоги года и топ читателей.</div></li>
-      </ul>
+    <!-- Первый экран: только на главной, не на приглашениях. Кнопку под устройство ставит скрипт внизу -->
+    <section class="hero" id="about">
+      <div class="sky" aria-hidden="true">
+        <svg class="stars"><circle cx="62.3%" cy="65.3%" r="1.6" fill="#fff" opacity="0.8"/><circle cx="92.2%" cy="2.6%" r="1.2" fill="#fff" opacity="0.8"/><circle cx="90.1%" cy="10.0%" r="1.2" fill="#ffe3a6" opacity="0.7"/><circle cx="57.4%" cy="1.2%" r="0.9" fill="#fff" opacity="0.9"/><circle cx="76.6%" cy="14.0%" r="1.6" fill="#ffe3a6" opacity="0.7"/><circle cx="12.7%" cy="0.2%" r="1.7" fill="#ffe3a6" opacity="0.5"/><circle cx="98.2%" cy="76.8%" r="1.0" fill="#fff" opacity="0.7"/><circle cx="67.8%" cy="18.0%" r="1.8" fill="#fff" opacity="1.0"/><circle cx="89.4%" cy="26.3%" r="1.1" fill="#ffe3a6" opacity="0.4"/><circle cx="6.5%" cy="26.5%" r="1.4" fill="#ffe3a6" opacity="0.8"/><circle cx="33.8%" cy="27.3%" r="1.7" fill="#fff" opacity="0.5"/><circle cx="48.1%" cy="62.0%" r="0.7" fill="#fff" opacity="0.3"/><circle cx="75.0%" cy="74.3%" r="0.6" fill="#fff" opacity="0.6"/><circle cx="57.9%" cy="0.8%" r="0.7" fill="#ffe3a6" opacity="1.0"/><circle cx="19.7%" cy="66.5%" r="1.8" fill="#fff" opacity="0.5"/><circle cx="35.5%" cy="46.2%" r="1.6" fill="#ffe3a6" opacity="0.8"/><circle cx="79.7%" cy="75.7%" r="0.6" fill="#fff" opacity="0.4"/><circle cx="34.1%" cy="53.8%" r="1.8" fill="#fff" opacity="0.9"/><circle cx="54.5%" cy="27.5%" r="1.0" fill="#ffe3a6" opacity="0.4"/><circle cx="14.9%" cy="60.6%" r="1.9" fill="#ffe3a6" opacity="0.3"/><circle cx="98.7%" cy="47.0%" r="1.1" fill="#ffe3a6" opacity="0.7"/><circle cx="82.6%" cy="40.1%" r="1.1" fill="#ffe3a6" opacity="0.9"/><circle cx="3.3%" cy="43.4%" r="1.7" fill="#ffe3a6" opacity="0.8"/><circle cx="95.0%" cy="55.5%" r="1.6" fill="#ffe3a6" opacity="0.6"/><circle cx="14.9%" cy="74.3%" r="1.0" fill="#fff" opacity="1.0"/><circle cx="85.2%" cy="85.9%" r="1.2" fill="#fff" opacity="0.8"/><circle cx="47.9%" cy="25.6%" r="1.1" fill="#ffe3a6" opacity="0.6"/><circle cx="98.8%" cy="84.5%" r="1.4" fill="#fff" opacity="0.5"/><circle cx="8.9%" cy="24.0%" r="1.6" fill="#fff" opacity="0.6"/><circle cx="78.6%" cy="68.2%" r="1.5" fill="#fff" opacity="0.8"/><circle cx="36.3%" cy="62.0%" r="1.0" fill="#fff" opacity="0.8"/><circle cx="69.1%" cy="25.9%" r="1.8" fill="#fff" opacity="0.7"/><circle cx="1.2%" cy="48.1%" r="0.9" fill="#fff" opacity="0.6"/><circle cx="81.7%" cy="57.0%" r="1.6" fill="#fff" opacity="0.8"/><circle cx="73.8%" cy="72.9%" r="1.1" fill="#fff" opacity="0.9"/><circle cx="68.8%" cy="85.9%" r="1.8" fill="#fff" opacity="0.7"/><circle cx="16.6%" cy="73.6%" r="1.8" fill="#fff" opacity="0.8"/><circle cx="72.0%" cy="64.3%" r="0.8" fill="#fff" opacity="0.7"/><circle cx="66.6%" cy="37.0%" r="1.4" fill="#fff" opacity="0.7"/><circle cx="72.0%" cy="2.4%" r="0.8" fill="#fff" opacity="0.8"/><circle cx="21.9%" cy="60.4%" r="1.4" fill="#ffe3a6" opacity="0.6"/><circle cx="22.6%" cy="4.8%" r="0.8" fill="#fff" opacity="0.4"/><circle cx="19.3%" cy="3.1%" r="1.2" fill="#fff" opacity="0.7"/><circle cx="59.0%" cy="20.9%" r="1.8" fill="#ffe3a6" opacity="0.6"/><circle cx="27.9%" cy="36.1%" r="0.7" fill="#fff" opacity="0.6"/><circle cx="3.6%" cy="54.0%" r="0.7" fill="#fff" opacity="0.5"/><circle cx="58.1%" cy="84.3%" r="1.7" fill="#fff" opacity="0.9"/><circle cx="64.2%" cy="32.5%" r="0.8" fill="#fff" opacity="0.7"/><circle cx="95.7%" cy="85.2%" r="1.4" fill="#fff" opacity="0.9"/><circle cx="0.1%" cy="9.5%" r="1.3" fill="#fff" opacity="0.4"/><circle cx="62.9%" cy="78.4%" r="1.1" fill="#fff" opacity="0.5"/><circle cx="29.1%" cy="85.6%" r="1.1" fill="#fff" opacity="0.9"/><circle cx="59.6%" cy="22.9%" r="1.9" fill="#fff" opacity="0.6"/><circle cx="31.9%" cy="86.6%" r="1.2" fill="#fff" opacity="0.6"/><circle cx="12.2%" cy="54.7%" r="1.2" fill="#fff" opacity="0.8"/><circle cx="82.7%" cy="1.2%" r="1.3" fill="#fff" opacity="1.0"/><circle cx="78.2%" cy="21.6%" r="0.9" fill="#ffe3a6" opacity="1.0"/><circle cx="29.3%" cy="53.5%" r="1.2" fill="#fff" opacity="0.7"/><circle cx="74.3%" cy="10.4%" r="1.6" fill="#fff" opacity="0.7"/><circle cx="33.6%" cy="26.1%" r="1.3" fill="#fff" opacity="0.6"/><circle cx="74.5%" cy="52.0%" r="0.6" fill="#fff" opacity="0.6"/><circle cx="91.7%" cy="78.1%" r="1.3" fill="#ffe3a6" opacity="0.8"/><circle cx="42.8%" cy="50.7%" r="1.5" fill="#fff" opacity="0.6"/><circle cx="91.2%" cy="33.9%" r="1.1" fill="#fff" opacity="0.4"/><circle cx="29.6%" cy="73.0%" r="0.7" fill="#fff" opacity="0.8"/><circle cx="43.3%" cy="25.2%" r="1.6" fill="#fff" opacity="0.4"/><circle cx="47.8%" cy="48.3%" r="1.2" fill="#fff" opacity="0.4"/><circle cx="58.6%" cy="71.4%" r="0.7" fill="#ffe3a6" opacity="0.9"/><circle cx="79.2%" cy="58.4%" r="0.6" fill="#fff" opacity="1.0"/><circle cx="99.8%" cy="61.7%" r="0.7" fill="#fff" opacity="0.5"/></svg>
+        <svg class="moon" viewBox="0 0 74 74"><circle cx="37" cy="37" r="35" fill="#fbf0d2"/><circle cx="25" cy="28" r="7" fill="#e8d6ab"/><circle cx="48" cy="44" r="10" fill="#e8d6ab"/><circle cx="32" cy="55" r="4" fill="#e8d6ab"/></svg>
+        <i class="fall"></i>
+        <svg class="city" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 130V82H87V130ZM87 130V69H172V130ZM172 130V95H226V130ZM226 130V34H310V130ZM310 130V66H364V130ZM364 130V53H411V130ZM411 130V35H486V130ZM486 130V69H563V130ZM563 130V47H631V130ZM631 130V73H690V130ZM690 130V34H738V130ZM738 130V37H813V130ZM813 130V92H889V130ZM889 130V94H938V130ZM938 130V81H993V130ZM993 130V92H1049V130ZM1049 130V86H1109V130ZM1109 130V50H1200V130ZM1200 130V96H1263V130ZM1263 130V91H1319V130ZM1319 130V24H1398V130ZM1398 130V67H1478V130Z" fill="#0b0820"/><path d="M9 110h6v8h-6zM25 92h6v8h-6zM41 92h6v8h-6zM57 110h6v8h-6zM96 79h6v8h-6zM96 97h6v8h-6zM112 97h6v8h-6zM128 79h6v8h-6zM197 105h6v8h-6zM235 98h6v8h-6zM251 62h6v8h-6zM267 98h6v8h-6zM283 62h6v8h-6zM335 94h6v8h-6zM373 63h6v8h-6zM373 99h6v8h-6zM389 63h6v8h-6zM389 99h6v8h-6zM420 63h6v8h-6zM452 81h6v8h-6zM495 79h6v8h-6zM511 97h6v8h-6zM588 57h6v8h-6zM604 75h6v8h-6zM640 101h6v8h-6zM656 83h6v8h-6zM656 101h6v8h-6zM699 98h6v8h-6zM747 47h6v8h-6zM747 65h6v8h-6zM747 83h6v8h-6zM763 83h6v8h-6zM763 101h6v8h-6zM779 47h6v8h-6zM779 65h6v8h-6zM779 83h6v8h-6zM779 101h6v8h-6zM854 102h6v8h-6zM947 109h6v8h-6zM963 109h6v8h-6zM1002 102h6v8h-6zM1018 102h6v8h-6zM1118 78h6v8h-6zM1134 60h6v8h-6zM1150 78h6v8h-6zM1150 96h6v8h-6zM1166 60h6v8h-6zM1272 101h6v8h-6zM1328 52h6v8h-6zM1328 70h6v8h-6zM1344 52h6v8h-6zM1344 70h6v8h-6zM1344 88h6v8h-6zM1360 34h6v8h-6zM1360 52h6v8h-6zM1360 88h6v8h-6zM1360 106h6v8h-6zM1376 34h6v8h-6zM1376 70h6v8h-6zM1407 77h6v8h-6zM1407 95h6v8h-6zM1423 77h6v8h-6zM1455 95h6v8h-6z" fill="#f5c451" opacity=".75"/></svg>
+      </div>
+      <img class="mascot" src="media/ui/hoshi.webp" width="560" height="550" alt="Хоши, талисман Manga Hoshi" fetchpriority="high">
+      <h1>Читай <span>под звёздами</span></h1>
+      <p class="lead">Манга, манхва и маньхуа на русском. Бесплатно.</p>
+      <div class="cta">
+        <a class="btn primary" id="heroMain" href="#get">Скачать</a>
+        <a class="alt" id="heroAlt" href="https://app.mangahoshi.net/">Читать без установки</a>
+        <div class="note" id="heroNote">Android, iPhone и Windows. Веб-версия для телефонов и планшетов.</div>
+        <div class="inapp" id="inapp" hidden></div>
+      </div>
     </section>
 
-    <!-- Как это выглядит: видео без звука по кругу (media/, исходники — с iPhone) -->
+    <!-- Экраны приложения; тайтлы и обложки на них придуманы -->
     <section class="card gallery" id="gallery">
       <div class="gallery-head">
-        <div>
-          <h2>Как это выглядит</h2>
-          <div class="muted">Листайте вбок →</div>
-        </div>
+        <h2>Как это выглядит</h2>
         <div class="shots-nav">
           <button class="shots-arrow prev" type="button" aria-label="Назад">‹</button>
           <button class="shots-arrow next" type="button" aria-label="Вперёд">›</button>
@@ -159,42 +224,46 @@
       </div>
       <div class="shots" id="shots">
         <figure class="shot">
-          <video src="media/home.mp4" poster="media/home-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption><b>Главная</b>Топ, «Сейчас читаю», новые тайтлы и меню</figcaption>
+          <img src="media/ui/home.webp" width="540" height="1169" alt="Главная" loading="lazy">
+          <figcaption><b>Главная</b>Открыл и продолжил с той же страницы</figcaption>
         </figure>
         <figure class="shot">
-          <img src="media/top_catalog.jpg" alt="Топ Manga Hoshi" loading="lazy">
-          <figcaption><b>Каталог и топ</b>Поиск, фильтры и рейтинг тайтлов</figcaption>
+          <img src="media/ui/reader.webp" width="540" height="1169" alt="Читалка" loading="lazy">
+          <figcaption><b>Читалка</b>Лентой или по страницам</figcaption>
         </figure>
         <figure class="shot">
-          <video src="media/manga_title.mp4" poster="media/manga_title-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption><b>Страница тайтла</b>Описание, переводчики, похожие тайтлы</figcaption>
+          <img src="media/ui/catalog.webp" width="540" height="1169" alt="Каталог и топ" loading="lazy">
+          <figcaption><b>Каталог и топ</b>Поиск, фильтры и рейтинг</figcaption>
         </figure>
         <figure class="shot">
-          <video src="media/glavi.mp4" poster="media/glavi-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption><b>Главы</b>Поиск по номеру, «Спасибо» и скачивание</figcaption>
+          <img src="media/ui/title.webp" width="540" height="1169" alt="Страница тайтла" loading="lazy">
+          <figcaption><b>Страница тайтла</b>Описание, оценки, похожие тайтлы</figcaption>
         </figure>
         <figure class="shot">
-          <video src="media/reader.mp4" poster="media/reader-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption><b>Читалка</b>Лентой или по страницам, свои настройки</figcaption>
+          <img src="media/ui/calendar.webp" width="540" height="1169" alt="Календарь глав" loading="lazy">
+          <figcaption><b>Календарь глав</b>Когда ждать продолжение</figcaption>
         </figure>
         <figure class="shot">
-          <img src="media/download.jpg" alt="Загрузки" loading="lazy">
-          <figcaption><b>Загрузки</b>Скачанные главы читаются без интернета</figcaption>
+          <img src="media/ui/comments.webp" width="540" height="1169" alt="Комментарии" loading="lazy">
+          <figcaption><b>Комментарии</b>Обсуждай главы с другими</figcaption>
         </figure>
         <figure class="shot">
-          <video src="media/profile.mp4" poster="media/profile-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-          <figcaption><b>Профиль</b>Статистика, итоги года и достижения</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="media/login.jpg" alt="Вход в аккаунт" loading="lazy">
-          <figcaption><b>Вход</b>Почта, Google или Telegram — или читайте без аккаунта</figcaption>
+          <img src="media/ui/profile.webp" width="540" height="1169" alt="Профиль" loading="lazy">
+          <figcaption><b>Профиль</b>Статистика, итоги года, достижения</figcaption>
         </figure>
       </div>
+      <div class="small">Тайтлы на экранах придуманы для примера.</div>
     </section>
 
-    <section class="card get">
-      <h2>Скачать</h2>
+    <ul class="features" id="features">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><div><b>Помнит страницу</b>Закладки и прогресс хранятся в аккаунте и не теряются при смене телефона.</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><div><b>Сообщит о новой главе</b>Уведомление придёт, как только выйдет продолжение.</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><div><b>Бережёт глаза ночью</b>Затемнение, тёплый оттенок и фон на выбор.</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg><div><b>Читает без интернета</b>Главы можно скачать заранее в приложении.</div></li>
+    </ul>
+
+    <section class="card get" id="get">
+      <h2>Все версии</h2>
       <a class="btn primary" id="open" href="#">Открыть в приложении</a>
       <div id="downloads">
         <a class="btn secondary" id="download"
@@ -358,6 +427,8 @@
     document.getElementById('hint').hidden = true;
     document.getElementById('hintWin').hidden = false;
   }
+  var web = document.getElementById('openWeb');
+  web.className = 'btn secondary';
   if (android) {
     // На Android iPhone-версия не нужна
     ipa.hidden = true;
@@ -365,22 +436,21 @@
   } else if (ios) {
     apk.hidden = true;
     document.getElementById('hint').hidden = true;
-    iosHelp.open = true;
+    // На iPhone проще всего веб-версия: она первая, .ipa ставится через компьютер
+    web.parentNode.insertBefore(web, web.parentNode.firstChild);
+    document.getElementById('webHelp').open = true;
   }
   if (noApp || !android) {
     // Приложения нет (или не знаем) — главная кнопка «Скачать»
     open.className = 'btn secondary';
-    (ios ? ipa : windows ? win : apk).className = 'btn primary';
+    (ios ? web : windows ? win : apk).className = 'btn primary';
     open.parentNode.insertBefore(document.getElementById('downloads'), open);
   }
 
   if (t || c || i) {
     document.getElementById('about').hidden = true;
     document.getElementById('gallery').hidden = true;
-    // Скрытые видео не качаем
-    document.querySelectorAll('#gallery video').forEach(function (v) {
-      v.removeAttribute('autoplay'); v.preload = 'none'; v.pause();
-    });
+    document.getElementById('features').hidden = true;
   }
 
   if (i) {
@@ -436,6 +506,35 @@
       .catch(function () {});
   }
 
+  // Первый экран: главная кнопка под устройство
+  (function () {
+    var main = document.getElementById('heroMain');
+    var alt = document.getElementById('heroAlt');
+    var note = document.getElementById('heroNote');
+    if (android) {
+      main.textContent = 'Скачать для Android'; main.href = apk.href;
+      note.textContent = 'Телефон спросит разрешение на установку: приложение ставится файлом APK.';
+    } else if (ios) {
+      main.textContent = 'Открыть на iPhone'; main.href = web.href;
+      alt.textContent = 'Как добавить на экран «Домой»'; alt.href = '#webHelp';
+      note.textContent = 'Без установки: открывается сразу в браузере.';
+    } else if (windows) {
+      main.textContent = 'Скачать для Windows'; main.href = win.href;
+      alt.textContent = 'Версии для телефона'; alt.href = '#get';
+      note.textContent = 'Windows 10 и 11. Обновления приложение поставит само.';
+    } else {
+      main.textContent = 'Выбрать версию';
+    }
+    // Браузер внутри TikTok, Instagram и т. п. часто не скачивает файлы
+    if ((android || ios) && /musical_ly|bytedance|tiktok|trill|instagram|FBAN|FBAV/i.test(navigator.userAgent)) {
+      var tip = document.getElementById('inapp');
+      tip.hidden = false;
+      tip.textContent = (android ? 'Загрузка не началась? ' : 'Чтобы добавить на экран «Домой», ') +
+        (android ? 'Нажмите' : 'нажмите') + ' меню (три точки) вверху и выберите «Открыть в браузере». Или наберите mangahoshi.net в ' +
+        (android ? 'Chrome.' : 'Safari.');
+    }
+  })();
+
   // Лента экранов: стрелки и перетаскивание мышкой (пальцем — и так листается)
   (function () {
     var box = document.getElementById('shots');
@@ -490,5 +589,7 @@
   }
 })();
 </script>
+<!-- Cloudflare Web Analytics: посещения без cookies, токен публичный -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f2d3ac73247744cc8572c8037d141af2"}'></script>
 </body>
 </html>
