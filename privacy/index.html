@@ -58,7 +58,7 @@
         <h1 class="gradient">Политика конфиденциальности</h1>
         <div class="meta">
           <div><strong>Приложение:</strong> Manga Hoshi</div>
-          <div><strong>Дата обновления:</strong> 06.12.2026</div>
+          <div><strong>Дата обновления:</strong> 24.12.2026</div>
           <div><strong>Поддержка:</strong> <a href="mailto:support.mangahoshi@gmail.com">support.mangahoshi@gmail.com</a></div>
         </div>
 
@@ -90,6 +90,9 @@
             а также данные о показах и нажатиях на рекламу.</li>
           <li><strong>Технические данные:</strong> серверы, на которых работает Приложение, автоматически ведут журналы
             запросов (IP-адрес, время, тип устройства) для защиты от атак и поиска ошибок.</li>
+          <li><strong>Посещения сайта:</strong> на сайте и в веб-версии работает счётчик Cloudflare Web Analytics.
+            Он показывает нам общие числа: сколько было посещений, адрес открытой страницы, страну, браузер, тип устройства,
+            сайт, с которого пришли, и скорость загрузки. Счётчик не использует cookies.</li>
         </ul>
         <p>
           На устройстве хранятся настройки, кэш прогресса чтения и скачанные главы — они не передаются никому,
@@ -103,6 +106,7 @@
           <li>чтобы присылать уведомления, которые вы не выключили;</li>
           <li>чтобы показывать рекламу — она оплачивает работу бесплатной версии;</li>
           <li>чтобы защищать сервис от злоупотреблений: спама, накрутки оценок и просмотров, подбора кодов;</li>
+          <li>чтобы понимать, сколько людей заходит на сайт и откуда;</li>
           <li>чтобы отвечать на ваши обращения и соблюдать закон и правила магазинов приложений.</li>
         </ul>
 
@@ -123,6 +127,8 @@
             <a href="https://yandex.ru/legal/confidential/" rel="noopener">Политика Яндекса</a>.</li>
           <li><strong>Telegram</strong> — вход через Telegram и поддержка через бота.</li>
           <li><strong>GitHub</strong> — сайт и файлы для скачивания Приложения.</li>
+          <li><strong>Cloudflare</strong> — веб-версия и счётчик посещений.
+            <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Политика Cloudflare</a>.</li>
           <li><strong>Сторонние сайты с мангой</strong> (например, MangaDex): страницы глав загружаются с их серверов,
             поэтому они видят ваш IP-адрес.</li>
         </ul>
@@ -186,7 +192,7 @@
         <h1 class="gradient">Privacy Policy</h1>
         <div class="meta">
           <div><strong>Application:</strong> Manga Hoshi</div>
-          <div><strong>Last Updated:</strong> December 6, 2026</div>
+          <div><strong>Last Updated:</strong> December 24, 2026</div>
           <div><strong>Support:</strong> <a href="mailto:support.mangahoshi@gmail.com">support.mangahoshi@gmail.com</a></div>
         </div>
 
@@ -218,6 +224,9 @@
             and click data.</li>
           <li><strong>Technical data:</strong> the servers running the App automatically keep request logs
             (IP address, time, device type) to protect against attacks and fix errors.</li>
+          <li><strong>Website visits:</strong> the website and the web version use Cloudflare Web Analytics.
+            It gives us totals: number of visits, page address, country, browser, device type, referring site
+            and loading speed. It does not use cookies.</li>
         </ul>
         <p>
           Settings, cached reading progress and downloaded chapters are stored on your device and are not shared
@@ -231,6 +240,7 @@
           <li>to send the notifications you have not turned off;</li>
           <li>to show ads, which fund the free version;</li>
           <li>to protect the service from abuse: spam, fake ratings and views, code guessing;</li>
+          <li>to understand how many people visit the website and where they come from;</li>
           <li>to answer your requests and comply with the law and app store rules.</li>
         </ul>
 
@@ -251,6 +261,8 @@
             <a href="https://yandex.com/legal/confidential/" rel="noopener">Yandex Privacy Policy</a>.</li>
           <li><strong>Telegram</strong> — Telegram sign-in and support via the bot.</li>
           <li><strong>GitHub</strong> — the website and App downloads.</li>
+          <li><strong>Cloudflare</strong> — the web version and visit statistics.
+            <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a>.</li>
           <li><strong>Third-party manga sites</strong> (e.g. MangaDex): chapter pages load from their servers,
             so they see your IP address.</li>
         </ul>
@@ -337,5 +349,7 @@
       applyLanguage(new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'ru');
     })();
   </script>
+<!-- Cloudflare Web Analytics: посещения без cookies, токен публичный -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f2d3ac73247744cc8572c8037d141af2"}'></script>
 </body>
 </html>
