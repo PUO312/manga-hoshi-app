@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manga Hoshi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b14">
+<!-- Короткие ссылки mangahoshi.net/t/<название латиницей>. GitHub Pages не
+     умеет переадресацию и на незнакомый адрес отдаёт эту страницу -->
+<script>
+(function () {
+  var m = /^\/t\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/i.exec(location.pathname);
+  if (!m) return;
+  var root = document.documentElement;
+  root.className = 'wait'; // «Такой страницы нет» — только если правда нет
+  var key = m[1].toLowerCase();
+  var i = new URLSearchParams(location.search).get('i');
+  var code = i ? 'i=' + encodeURIComponent(i) : '';
+  var done = false;
+  function go(url) { if (!done) { done = true; location.replace(url); } }
+  // Адрес /open/ на Android перехватывает приложение, а прежние его версии
+  // знают только id — поэтому сначала узнаём id, потом идём дальше
+  function open(id) { go('/open/?t=' + id + (code && '&' + code)); }
+  if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(key)) return open(key);
+  // Нет связи с базой — сайт попробует сам и предложит повторить
+  function site() { go('https://app.mangahoshi.net/manga/' + key + (code && '?' + code)); }
+  setTimeout(site, 5000);
+  // Публичный ключ (тот же, что в приложении): только чтение открытых данных
+  var KEY = 'sb_publishable_ywUWyVJiGyb42YeNCDV9SA_ck6d-LUC';
+  fetch('https://ephkbdxtwydabsltxnse.supabase.co/rest/v1/rpc/manga_id_by_slug', {
+    method: 'POST',
+    headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_slug: key }),
+  }).then(function (r) {
+    if (!r.ok) throw 0;
+    return r.json();
+  }).then(function (id) {
+    if (id) return open(id);
+    done = true;
+    root.className = '';
+  }).catch(site);
+})();
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/style.css">
+<style>.wait .container { visibility: hidden; }</style>
+</head>
+<body>
+<div class="container">
+  <main>
+    <section class="card">
+      <h2>Такой страницы нет</h2>
+      <p>Проверьте адрес: возможно, в нём опечатка.</p>
+      <a class="btn primary" href="/">На главную</a>
+      <a class="btn secondary" href="https://app.mangahoshi.net/catalog">Каталог на сайте</a>
+    </section>
+  </main>
+</div>
+</body>
+</html>
