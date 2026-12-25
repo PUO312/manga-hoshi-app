@@ -11,7 +11,7 @@
 <meta property="og:title" content="Manga Hoshi: читай под звёздами">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mangahoshi.net/">
-<meta property="og:image" content="https://mangahoshi.net/media/og.jpg">
+<meta property="og:image" content="https://mangahoshi.net/media/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -64,13 +64,17 @@
   .sky .stars { inset: 0; width: 100%; height: 100%; }
   .sky .city { left: 0; bottom: 0; width: 100%; height: 130px; }
   .sky .moon { right: 7%; top: 96px; width: 74px; height: 74px; }
+  /* Луна не попадает Хоши под руку */
+  @media (max-width: 819px) { .sky .moon { right: 4%; top: 76px; width: 52px; height: 52px; } }
+  @media (min-width: 820px) and (max-width: 1240px) { .sky .moon { right: 47%; top: 76px; } }
   .sky .fall {
     position: absolute; left: 88%; top: 60px; width: 150px; height: 3px; border-radius: 3px; opacity: 0;
     background: linear-gradient(90deg, #fff6dc, transparent); transform: rotate(-32deg);
     animation: fall 7s 1.5s infinite;
   }
   @keyframes fall { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 12%, 100% { opacity: 0; translate: -620px 390px; } }
-  .hero .mascot { display: block; width: min(54vw, 250px); height: auto; margin: 0 auto -10px;
+  .hero .mascot { display: block; width: min(54vw, 250px); margin: 0 auto -10px; }
+  .hero .mascot img { display: block; width: 100%; height: auto;
     -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
   .hero h1 {
     font-family: 'Dela Gothic One', 'Segoe UI', sans-serif; font-weight: 400; line-height: 1.08;
@@ -88,7 +92,9 @@
   }
   @media (min-width: 820px) {
     .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; column-gap: 30px; align-items: center; text-align: left; padding: 46px 0 150px; }
-    .hero .mascot { grid-column: 2; grid-row: 1 / 4; width: 100%; max-width: 350px; }
+    /* На компьютере Хоши в полный рост: ноги заходят на крыши города */
+    .hero .mascot { grid-column: 2; grid-row: 1 / 4; width: 300px; margin: 0 auto -96px; }
+    .hero .mascot img { -webkit-mask-image: none; mask-image: none; }
     .hero h1 { align-self: end; font-size: 3.1rem; }
     .hero .lead { margin: 14px 0 20px; }
     .cta { margin: 0; align-self: start; width: 100%; }
@@ -206,7 +212,10 @@
         <i class="fall"></i>
         <svg class="city" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 130V82H87V130ZM87 130V69H172V130ZM172 130V95H226V130ZM226 130V34H310V130ZM310 130V66H364V130ZM364 130V53H411V130ZM411 130V35H486V130ZM486 130V69H563V130ZM563 130V47H631V130ZM631 130V73H690V130ZM690 130V34H738V130ZM738 130V37H813V130ZM813 130V92H889V130ZM889 130V94H938V130ZM938 130V81H993V130ZM993 130V92H1049V130ZM1049 130V86H1109V130ZM1109 130V50H1200V130ZM1200 130V96H1263V130ZM1263 130V91H1319V130ZM1319 130V24H1398V130ZM1398 130V67H1478V130Z" fill="#0b0820"/><path d="M9 110h6v8h-6zM25 92h6v8h-6zM41 92h6v8h-6zM57 110h6v8h-6zM96 79h6v8h-6zM96 97h6v8h-6zM112 97h6v8h-6zM128 79h6v8h-6zM197 105h6v8h-6zM235 98h6v8h-6zM251 62h6v8h-6zM267 98h6v8h-6zM283 62h6v8h-6zM335 94h6v8h-6zM373 63h6v8h-6zM373 99h6v8h-6zM389 63h6v8h-6zM389 99h6v8h-6zM420 63h6v8h-6zM452 81h6v8h-6zM495 79h6v8h-6zM511 97h6v8h-6zM588 57h6v8h-6zM604 75h6v8h-6zM640 101h6v8h-6zM656 83h6v8h-6zM656 101h6v8h-6zM699 98h6v8h-6zM747 47h6v8h-6zM747 65h6v8h-6zM747 83h6v8h-6zM763 83h6v8h-6zM763 101h6v8h-6zM779 47h6v8h-6zM779 65h6v8h-6zM779 83h6v8h-6zM779 101h6v8h-6zM854 102h6v8h-6zM947 109h6v8h-6zM963 109h6v8h-6zM1002 102h6v8h-6zM1018 102h6v8h-6zM1118 78h6v8h-6zM1134 60h6v8h-6zM1150 78h6v8h-6zM1150 96h6v8h-6zM1166 60h6v8h-6zM1272 101h6v8h-6zM1328 52h6v8h-6zM1328 70h6v8h-6zM1344 52h6v8h-6zM1344 70h6v8h-6zM1344 88h6v8h-6zM1360 34h6v8h-6zM1360 52h6v8h-6zM1360 88h6v8h-6zM1360 106h6v8h-6zM1376 34h6v8h-6zM1376 70h6v8h-6zM1407 77h6v8h-6zM1407 95h6v8h-6zM1423 77h6v8h-6zM1455 95h6v8h-6z" fill="#f5c451" opacity=".75"/></svg>
       </div>
-      <img class="mascot" src="media/ui/hoshi.webp" width="560" height="550" alt="Хоши, талисман Manga Hoshi" fetchpriority="high">
+      <picture class="mascot">
+        <source media="(min-width: 820px)" srcset="media/ui/hoshi-hello.webp" width="604" height="1200">
+        <img src="media/ui/hoshi-hello-m.webp" width="560" height="627" alt="Хоши, талисман Manga Hoshi, машет рукой" fetchpriority="high">
+      </picture>
       <h1>Читай <span>под звёздами</span></h1>
       <p class="lead">Манга, манхва и маньхуа на русском. Бесплатно.</p>
       <div class="cta">
@@ -359,11 +368,10 @@
 
     <!-- Соцсети -->
     <section class="card support" id="social">
-      <h2>Мы в TikTok и Telegram</h2>
-      <div class="muted">В TikTok — подборки манхвы и подсказки по приложению. В Telegram — бот: вход в аккаунт и помощь.</div>
+      <h2>Мы в TikTok</h2>
+      <div class="muted">Подборки манхвы и подсказки по приложению.</div>
       <div class="social">
         <a class="btn tiktok" href="https://www.tiktok.com/@mangahoshi" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a7.8 7.8 0 0 0 4.5 1.4V6.6A4.5 4.5 0 0 1 16.6 2z"/></svg>TikTok</a>
-        <a class="btn tg" href="https://t.me/MangaHoshiBot" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.6c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5L18 6.3c.4-.3-.1-.5-.6-.2L6.2 13.2l-4.8-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>Telegram</a>
       </div>
     </section>
 
@@ -380,7 +388,6 @@
   <footer class="footer">
     Manga Hoshi • <a href="privacy/">Политика конфиденциальности</a> •
     <a href="https://www.tiktok.com/@mangahoshi" target="_blank" rel="me noopener">TikTok</a> •
-    <a href="https://t.me/MangaHoshiBot" target="_blank" rel="me noopener">Telegram</a> •
     <a href="mailto:support.mangahoshi@gmail.com">support.mangahoshi@gmail.com</a>
   </footer>
 </div>
