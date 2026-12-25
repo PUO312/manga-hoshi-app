@@ -73,9 +73,8 @@
     animation: fall 7s 1.5s infinite;
   }
   @keyframes fall { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 12%, 100% { opacity: 0; translate: -620px 390px; } }
-  .hero .mascot { display: block; width: min(54vw, 250px); margin: 0 auto -10px; }
-  .hero .mascot img { display: block; width: 100%; height: auto;
-    -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
+  .hero .mascot { display: block; width: min(54vw, 250px); margin: 0 auto 14px; }
+  .hero .mascot img { display: block; width: 100%; height: auto; }
   .hero h1 {
     font-family: 'Dela Gothic One', 'Segoe UI', sans-serif; font-weight: 400; line-height: 1.08;
     font-size: clamp(1.9rem, 9.4vw, 4rem); text-wrap: balance;
@@ -94,7 +93,6 @@
     .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; column-gap: 30px; align-items: center; text-align: left; padding: 46px 0 150px; }
     /* На компьютере Хоши в полный рост: ноги заходят на крыши города */
     .hero .mascot { grid-column: 2; grid-row: 1 / 4; width: 300px; margin: 0 auto -96px; }
-    .hero .mascot img { -webkit-mask-image: none; mask-image: none; }
     .hero h1 { align-self: end; font-size: 3.1rem; }
     .hero .lead { margin: 14px 0 20px; }
     .cta { margin: 0; align-self: start; width: 100%; }
@@ -213,8 +211,8 @@
         <svg class="city" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice"><path d="M0 130V82H87V130ZM87 130V69H172V130ZM172 130V95H226V130ZM226 130V34H310V130ZM310 130V66H364V130ZM364 130V53H411V130ZM411 130V35H486V130ZM486 130V69H563V130ZM563 130V47H631V130ZM631 130V73H690V130ZM690 130V34H738V130ZM738 130V37H813V130ZM813 130V92H889V130ZM889 130V94H938V130ZM938 130V81H993V130ZM993 130V92H1049V130ZM1049 130V86H1109V130ZM1109 130V50H1200V130ZM1200 130V96H1263V130ZM1263 130V91H1319V130ZM1319 130V24H1398V130ZM1398 130V67H1478V130Z" fill="#0b0820"/><path d="M9 110h6v8h-6zM25 92h6v8h-6zM41 92h6v8h-6zM57 110h6v8h-6zM96 79h6v8h-6zM96 97h6v8h-6zM112 97h6v8h-6zM128 79h6v8h-6zM197 105h6v8h-6zM235 98h6v8h-6zM251 62h6v8h-6zM267 98h6v8h-6zM283 62h6v8h-6zM335 94h6v8h-6zM373 63h6v8h-6zM373 99h6v8h-6zM389 63h6v8h-6zM389 99h6v8h-6zM420 63h6v8h-6zM452 81h6v8h-6zM495 79h6v8h-6zM511 97h6v8h-6zM588 57h6v8h-6zM604 75h6v8h-6zM640 101h6v8h-6zM656 83h6v8h-6zM656 101h6v8h-6zM699 98h6v8h-6zM747 47h6v8h-6zM747 65h6v8h-6zM747 83h6v8h-6zM763 83h6v8h-6zM763 101h6v8h-6zM779 47h6v8h-6zM779 65h6v8h-6zM779 83h6v8h-6zM779 101h6v8h-6zM854 102h6v8h-6zM947 109h6v8h-6zM963 109h6v8h-6zM1002 102h6v8h-6zM1018 102h6v8h-6zM1118 78h6v8h-6zM1134 60h6v8h-6zM1150 78h6v8h-6zM1150 96h6v8h-6zM1166 60h6v8h-6zM1272 101h6v8h-6zM1328 52h6v8h-6zM1328 70h6v8h-6zM1344 52h6v8h-6zM1344 70h6v8h-6zM1344 88h6v8h-6zM1360 34h6v8h-6zM1360 52h6v8h-6zM1360 88h6v8h-6zM1360 106h6v8h-6zM1376 34h6v8h-6zM1376 70h6v8h-6zM1407 77h6v8h-6zM1407 95h6v8h-6zM1423 77h6v8h-6zM1455 95h6v8h-6z" fill="#f5c451" opacity=".75"/></svg>
       </div>
       <picture class="mascot">
-        <source media="(min-width: 820px)" srcset="media/ui/hoshi-hello.webp" width="604" height="1200">
-        <img src="media/ui/hoshi-hello-m.webp" width="560" height="627" alt="Хоши, талисман Manga Hoshi, машет рукой" fetchpriority="high">
+        <source media="(min-width: 820px)" srcset="media/ui/hoshi-hello-full.webp" width="1064" height="2113">
+        <img src="media/ui/hoshi-hello-phone.webp" width="900" height="1124" alt="Хоши, талисман Manga Hoshi, машет рукой" fetchpriority="high">
       </picture>
       <h1>Читай <span>под звёздами</span></h1>
       <p class="lead">Манга, манхва и маньхуа на русском. Бесплатно.</p>
