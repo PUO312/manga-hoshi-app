@@ -13,12 +13,13 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#090b14">
 <!--
-  Ссылки «Поделиться»: ?t=<id тайтла> или ?c=<id подборки>, &i=<код друга>.
+  Ссылки «Поделиться»: ?t=<id тайтла или название латиницей>, коротко /t/<название> (404.html) или ?c=<id подборки>, &i=<код друга>.
   Страница сама решает, где открыть:
     Android   — приложение, а если его нет — тот же тайтл на сайте;
                 приложение с проверкой домена (/.well-known/assetlinks.json)
                 открывается сразу, без этой страницы;
-    iPhone    — узнать, стоит ли приложение, нельзя: спрашиваем один раз;
+    iPhone    — узнать, стоит ли приложение, нельзя: сразу сайт
+                (выбор «в приложении» — по ссылке с &choose=1);
     компьютер — веб-версии там нет: карточка и «Скачать».
   Выбор хранится в этом браузере (hoshi_open: app | web).
 -->
@@ -54,7 +55,7 @@
       </div>
     </section>
     <section class="card">
-      <h2 class="where" id="where">Где открыть?</h2>
+      <h2 class="where" id="where">Открываем…</h2>
       <a class="btn web" id="web" href="https://app.mangahoshi.net/">Читать на сайте</a>
       <a class="btn secondary" id="app" href="#">Открыть в приложении</a>
       <a class="btn primary" id="get" href="/" hidden>Скачать приложение</a>
@@ -73,55 +74,81 @@
 
   var q = new URLSearchParams(location.search);
   var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-  var t = uuid.test(q.get('t') || '') ? q.get('t') : '';
+  // Название в ссылке — столбец mangas.slug (schema2.sql, 15.61)
+  var slug = /^[a-z0-9]+(-[a-z0-9]+)*$/i;
+  var t = slug.test(q.get('t') || '') && q.get('t').length <= 80 ? q.get('t').toLowerCase() : '';
   var c = !t && uuid.test(q.get('c') || '') ? q.get('c') : '';
   var i = /^[\p{L}\p{N}_-]{1,80}$/u.test(q.get('i') || '') ? q.get('i') : '';
   if (!t && !c) { location.replace('/' + (i ? '?i=' + encodeURIComponent(i) : '')); return; }
 
-  var android = /android/i.test(navigator.userAgent);
-  // iPad с iPadOS 13+ называет себя Mac — отличаем по сенсорному экрану
-  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var code = i ? '?i=' + encodeURIComponent(i) : '';
-  var path = (t ? 'title/' + t : 'collection/' + c) + code;
-  var webUrl = 'https://app.mangahoshi.net/' + (t ? 'manga/' + t : 'collection/' + c) + code;
-  // Android: приложения нет — браузер сам откроет сайт
-  var appUrl = android
-    ? 'intent://' + path + '#Intent;scheme=mangahoshi;package=' + PACKAGE +
-      ';S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end'
-    : 'mangahoshi://' + path;
+  // По названию сперва узнаём id: его понимают и прежние версии приложения.
+  // Не нашли или нет сети — отдаём как есть, сайт скажет сам
+  if (t && !uuid.test(t)) {
+    var started = false;
+    var begin = function (id) {
+      if (started) return;
+      started = true;
+      if (typeof id === 'string' && uuid.test(id)) t = id;
+      start();
+    };
+    setTimeout(begin, 4000);
+    call('rpc/manga_id_by_slug', JSON.stringify({ p_slug: t })).then(begin, begin);
+  } else start();
 
-  function saved() { try { return localStorage.getItem(CHOICE); } catch (e) { return null; } }
-  function save(v) { try { localStorage.setItem(CHOICE, v); } catch (e) { /* частный режим */ } }
-  // ?choose=1 — показать выбор снова
-  var choice = q.get('choose') === '1' ? null : saved();
+  function start() {
+    var android = /android/i.test(navigator.userAgent);
+    // iPad с iPadOS 13+ называет себя Mac — отличаем по сенсорному экрану
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var code = i ? '?i=' + encodeURIComponent(i) : '';
+    var path = (t ? 'title/' + t : 'collection/' + c) + code;
+    var webUrl = 'https://app.mangahoshi.net/' + (t ? 'manga/' + t : 'collection/' + c) + code;
+    // Android: приложения нет — браузер сам откроет сайт
+    var appUrl = android
+      ? 'intent://' + path + '#Intent;scheme=mangahoshi;package=' + PACKAGE +
+        ';S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end'
+      : 'mangahoshi://' + path;
 
-  $('web').href = webUrl;
-  $('app').href = appUrl;
-  $('web').onclick = function () { save('web'); };
-  $('app').onclick = function () { save('app'); };
+    function saved() { try { return localStorage.getItem(CHOICE); } catch (e) { return null; } }
+    function save(v) { try { localStorage.setItem(CHOICE, v); } catch (e) { /* частный режим */ } }
+    // ?choose=1 — показать выбор снова
+    var choose = q.get('choose') === '1';
+    var choice = choose ? null : saved();
 
-  if (android || ios) {
-    if (choice === 'web') { location.replace(webUrl); return; }
-    if (android) {
-      if (q.get('choose') !== '1') setTimeout(function () { location.href = appUrl; }, 50);
-      $('note').textContent = 'Не открылось само — выберите. Выбор запомним для следующих ссылок.';
+    $('web').href = webUrl;
+    $('app').href = appUrl;
+    $('web').onclick = function () { save('web'); };
+    $('app').onclick = function () { save('app'); };
+
+    if (android || ios) {
+      // Без вопросов: друг должен попасть сразу на тайтл
+      if (choice === 'web' || (ios && !choose && choice !== 'app')) { location.replace(webUrl); return; }
+      if (choose || ios) $('where').textContent = 'Где открыть?';
+      if (android) {
+        if (!choose) {
+          setTimeout(function () { location.href = appUrl; }, 50);
+          // Браузер не пустил в приложение (бывает во встроенных) — на сайт
+          var toWeb = setTimeout(function () { location.replace(webUrl); }, 2500);
+          document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(toWeb); });
+        }
+        $('note').textContent = 'Не открылось само — выберите. Выбор запомним для следующих ссылок.';
+      } else {
+        if (choice === 'app') setTimeout(function () { location.href = appUrl; }, 50);
+        $('note').textContent = 'Выбор запомним — следующие ссылки откроются сразу. ' +
+          'Если читаете с иконки на экране «Домой»: iPhone не умеет открывать ссылки прямо в ней. ' +
+          'Скопируйте ссылку и вставьте её в поиск каталога.';
+      }
     } else {
-      if (choice === 'app') setTimeout(function () { location.href = appUrl; }, 50);
-      $('note').textContent = 'Выбор запомним — следующие ссылки откроются сразу. ' +
-        'Если читаете с иконки на экране «Домой»: iPhone не умеет открывать ссылки прямо в ней. ' +
-        'Скопируйте ссылку и вставьте её в поиск каталога.';
+      $('web').hidden = $('app').hidden = true;
+      $('get').hidden = false;
+      $('where').textContent = 'Читайте в приложении';
+      $('note').textContent = 'На компьютере Manga Hoshi работает как приложение для Windows. ' +
+        'На телефоне эта же ссылка откроет тайтл сразу.';
     }
-  } else {
-    $('web').hidden = $('app').hidden = true;
-    $('get').hidden = false;
-    $('where').textContent = 'Читайте в приложении';
-    $('note').textContent = 'На компьютере Manga Hoshi работает как приложение для Windows. ' +
-      'На телефоне эта же ссылка откроет тайтл сразу.';
-  }
 
-  // Карточку грузим, только если остались на странице
-  setTimeout(function () { if (!document.hidden) card(); }, android || choice === 'app' ? 1200 : 0);
+    // Карточку грузим, только если остались на странице
+    setTimeout(function () { if (!document.hidden) card(); }, android || choice === 'app' ? 1200 : 0);
+  }
 
   function show(name, type, desc, cover) {
     document.title = name + ' — Manga Hoshi';
@@ -140,16 +167,18 @@
     if (/^https:\/\//.test(cover)) img.src = cover; else img.hidden = true;
     $('title').hidden = false;
   }
-  function ask(url, body) {
+  function call(url, body) {
     var headers = { apikey: KEY, Authorization: 'Bearer ' + KEY };
     if (body) headers['Content-Type'] = 'application/json';
     return fetch(SUPABASE + '/rest/v1/' + url, { method: body ? 'POST' : 'GET', headers: headers, body: body })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) { return rows && rows[0]; });
+      .then(function (r) { return r.ok ? r.json() : null; });
+  }
+  function ask(url, body) {
+    return call(url, body).then(function (rows) { return rows && rows[0]; });
   }
   function card() {
     (t
-      ? ask('mangas?select=title_ru,cover_url,description_ru,type,is_hidden&id=eq.' + t).then(function (m) {
+      ? ask('mangas?select=title_ru,cover_url,description_ru,type,is_hidden&' + (uuid.test(t) ? 'id' : 'slug') + '=eq.' + t).then(function (m) {
           if (m && !m.is_hidden) show(m.title_ru, m.type || '', m.description_ru, m.cover_url || '');
         })
       : ask('rpc/get_collections', JSON.stringify({ p_id: c })).then(function (x) {
