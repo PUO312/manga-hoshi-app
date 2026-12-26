@@ -433,6 +433,15 @@
       (t ? 'manga/' + t : c ? 'collection/' + c : '') + (i ? '?i=' + encodeURIComponent(i) : '');
   }
 
+  // Пришли из TikTok — веб-версия узнает об этом и после перехода отсюда
+  if (/[?&]utm_source=tiktok\b/i.test(location.search) || /^https?:\/\/([^\/]+\.)?tiktok\.com/i.test(document.referrer)) {
+    ['openWeb', 'heroAlt'].forEach(function (id) {
+      var a = document.getElementById(id);
+      if (!a || a.href.indexOf('https://app.mangahoshi.net/') !== 0) return;
+      a.href += (a.href.indexOf('?') < 0 ? '?' : '&') + 'utm_source=tiktok';
+    });
+  }
+
   var open = document.getElementById('open');
   if (openUrl) open.href = openUrl; else open.hidden = true;
   var apk = document.getElementById('download');
