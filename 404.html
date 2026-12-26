@@ -6,31 +6,33 @@
 <title>Manga Hoshi</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#090b14">
-<!-- Короткие ссылки mangahoshi.net/t/<название латиницей>. GitHub Pages не
+<!-- Короткие ссылки mangahoshi.net/t/<название латиницей> (тайтл) и
+     /c/<название> (подборка). GitHub Pages не
      умеет переадресацию и на незнакомый адрес отдаёт эту страницу. У обычных
      тайтлов есть и своя, с превью (scripts/build_share_pages.py), сюда попадают
      сокращённые названия и только что добавленные тайтлы -->
 <script>
 (function () {
-  var m = /^\/t\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/i.exec(location.pathname);
+  var m = /^\/([tc])\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/i.exec(location.pathname);
   if (!m) return;
   var root = document.documentElement;
   root.className = 'wait'; // «Такой страницы нет» — только если правда нет
-  var key = m[1].toLowerCase();
+  var key = m[2].toLowerCase();
+  var title = m[1].toLowerCase() === 't';
   var i = new URLSearchParams(location.search).get('i');
   var code = i ? 'i=' + encodeURIComponent(i) : '';
   var done = false;
   function go(url) { if (!done) { done = true; location.replace(url); } }
   // Адрес /open/ на Android перехватывает приложение, а прежние его версии
   // знают только id — поэтому сначала узнаём id, потом идём дальше
-  function open(id) { go('/open/?t=' + id + (code && '&' + code)); }
+  function open(id) { go('/open/?' + (title ? 't=' : 'c=') + id + (code && '&' + code)); }
   if (/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(key)) return open(key);
   // Нет связи с базой — сайт попробует сам и предложит повторить
-  function site() { go('https://app.mangahoshi.net/manga/' + key + (code && '?' + code)); }
+  function site() { go('https://app.mangahoshi.net/' + (title ? 'manga/' : 'collection/') + key + (code && '?' + code)); }
   setTimeout(site, 5000);
   // Публичный ключ (тот же, что в приложении): только чтение открытых данных
   var KEY = 'sb_publishable_ywUWyVJiGyb42YeNCDV9SA_ck6d-LUC';
-  fetch('https://ephkbdxtwydabsltxnse.supabase.co/rest/v1/rpc/manga_id_by_slug', {
+  fetch('https://ephkbdxtwydabsltxnse.supabase.co/rest/v1/rpc/' + (title ? 'manga' : 'collection') + '_id_by_slug', {
     method: 'POST',
     headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
     body: JSON.stringify({ p_slug: key }),
