@@ -127,18 +127,29 @@
   .shots-arrow[disabled] { opacity: 0.3; cursor: default; background: rgba(17, 22, 41, 0.92); }
   /* На телефоне листают пальцем — стрелки не нужны */
   @media (hover: none) { .shots-nav { display: none; } }
-  .shot { flex: none; width: 220px; scroll-snap-align: start; margin: 0; }
+  .shot { flex: none; width: 244px; scroll-snap-align: start; margin: 0; }
   .shot img { -webkit-user-drag: none; }
   .shot img {
-    display: block; height: auto; width: 100%; aspect-ratio: 540 / 1169; object-fit: cover;
-    border-radius: 22px; background: var(--bg-secondary);
+    display: block; height: auto; width: 100%; aspect-ratio: 390 / 844; object-fit: cover;
+    border-radius: 26px; background: var(--bg-secondary);
     border: 1px solid var(--border-color); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   }
-  .shot figcaption { margin-top: 8px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.4; }
+  .shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .fan { display: block; margin: 10px 0 18px; }
+  .fan img { display: block; width: 100%; height: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { padding: 9px 16px; border-radius: 99px; border: 1px solid var(--border-color); background: rgba(17, 22, 41, 0.92); color: var(--text-main); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .chips button.on { background: #f5c451; border-color: #f5c451; color: #15131f; }
+  .zoom { margin: auto; padding: 0; border: 0; background: none; }
+  .zoom::backdrop { background: rgba(6, 5, 18, 0.88); }
+  .zoom img { display: block; background: var(--bg-secondary); height: min(92vh, 200vw); width: auto; max-width: 94vw; object-fit: contain; border-radius: 30px; cursor: zoom-out; }
+  .shot figcaption { margin-top: 10px; font-size: 0.95rem; color: var(--text-muted); line-height: 1.4; }
   .shot figcaption b { display: block; color: var(--text-main); }
   @media (max-width: 600px) {
     .shots { margin: 12px -16px 0; padding: 0 16px 4px; scroll-padding-inline: 16px; }
-    .shot { width: 62vw; max-width: 240px; }
+    .shot { width: 66vw; max-width: 264px; }
+    .chips { flex-wrap: nowrap; gap: 6px; }
+    .chips button { flex: 1 1 auto; padding: 9px 4px; font-size: 0.88rem; }
   }
   .get h2, .support h2 { font-size: 1.2rem; color: #e9d5ff; }
   .title { display: flex; gap: 16px; }
@@ -268,34 +279,56 @@
           <button class="shots-arrow next" type="button" aria-label="Вперёд">›</button>
         </div>
       </div>
+      <picture class="fan" id="fan"><source media="(max-width: 600px)" data-set="media/ui/n-phones3-900.webp" width="900" height="616"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-set="media/ui/n-phones-900.webp 900w, media/ui/n-phones-1700.webp 1700w" sizes="804px" width="1700" height="718" alt="Manga Hoshi на телефонах: каталог, читалка, главная, сообщения и профиль"></picture>
+      <div class="chips" id="chips"><button type="button" data-g="0" class=on>Чтение</button><button type="button" data-g="1">Каталог</button><button type="button" data-g="2">Общение</button><button type="button" data-g="3">Профиль</button></div>
       <div class="shots" id="shots">
-        <figure class="shot">
-          <img src="media/ui/home.webp" width="540" height="1169" alt="Главная" loading="lazy">
-          <figcaption><b>Главная</b>Открыл и продолжил с той же страницы</figcaption>
+        <figure class="shot" data-g="0">
+          <button type="button" aria-label="Ночной режим: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="night" width="480" height="1039" alt="Ночной режим"></button>
+          <figcaption><b>Ночной режим</b>Затемнение и тёплый оттенок, чтобы не резало глаза</figcaption>
         </figure>
         <figure class="shot">
-          <img src="media/ui/reader.webp" width="540" height="1169" alt="Читалка" loading="lazy">
+          <button type="button" aria-label="Уведомления: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="notifications" width="480" height="1039" alt="Уведомления"></button>
+          <figcaption><b>Уведомления</b>Новые главы, ответы и сообщения</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" aria-label="Читалка: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="reader" width="480" height="1039" alt="Читалка"></button>
           <figcaption><b>Читалка</b>Лентой или по страницам</figcaption>
         </figure>
         <figure class="shot">
-          <img src="media/ui/catalog.webp" width="540" height="1169" alt="Каталог и топ" loading="lazy">
-          <figcaption><b>Каталог и топ</b>Поиск, фильтры и рейтинг</figcaption>
+          <button type="button" aria-label="Главная: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="home" width="480" height="1039" alt="Главная"></button>
+          <figcaption><b>Главная</b>Открыл и продолжил с той же страницы</figcaption>
+        </figure>
+        <figure class="shot" data-g="1">
+          <button type="button" aria-label="Топ и каталог: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="catalog" width="480" height="1039" alt="Топ и каталог"></button>
+          <figcaption><b>Топ и каталог</b>Что сейчас читают и любят</figcaption>
         </figure>
         <figure class="shot">
-          <img src="media/ui/title.webp" width="540" height="1169" alt="Страница тайтла" loading="lazy">
+          <button type="button" aria-label="Страница тайтла: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="manga" width="480" height="1039" alt="Страница тайтла"></button>
           <figcaption><b>Страница тайтла</b>Описание, оценки, похожие тайтлы</figcaption>
         </figure>
         <figure class="shot">
-          <img src="media/ui/calendar.webp" width="540" height="1169" alt="Календарь глав" loading="lazy">
-          <figcaption><b>Календарь глав</b>Когда ждать продолжение</figcaption>
+          <button type="button" aria-label="Случайный тайтл: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="random" width="480" height="1039" alt="Случайный тайтл"></button>
+          <figcaption><b>Случайный тайтл</b>Когда не знаешь, что почитать</figcaption>
         </figure>
         <figure class="shot">
-          <img src="media/ui/comments.webp" width="540" height="1169" alt="Комментарии" loading="lazy">
+          <button type="button" aria-label="Календарь глав: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="calendar" width="480" height="1039" alt="Календарь глав"></button>
+          <figcaption><b>Календарь глав</b>В какой день ждать продолжение</figcaption>
+        </figure>
+        <figure class="shot" data-g="2">
+          <button type="button" aria-label="Комментарии: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="comments" width="480" height="1039" alt="Комментарии"></button>
           <figcaption><b>Комментарии</b>Обсуждай главы с другими</figcaption>
         </figure>
         <figure class="shot">
-          <img src="media/ui/profile.webp" width="540" height="1169" alt="Профиль" loading="lazy">
-          <figcaption><b>Профиль</b>Статистика, итоги года, достижения</figcaption>
+          <button type="button" aria-label="Сообщения: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="chat" width="480" height="1039" alt="Сообщения"></button>
+          <figcaption><b>Сообщения</b>Переписка с друзьями</figcaption>
+        </figure>
+        <figure class="shot" data-g="3">
+          <button type="button" aria-label="Профиль: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="profile" width="480" height="1039" alt="Профиль"></button>
+          <figcaption><b>Профиль</b>Уровень, статистика и свой дизайн</figcaption>
+        </figure>
+        <figure class="shot">
+          <button type="button" aria-label="Итоги года: увеличить"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-n="recap" width="480" height="1039" alt="Итоги года"></button>
+          <figcaption><b>Итоги года</b>Сколько прочитал и что полюбил</figcaption>
         </figure>
       </div>
       <div class="small">Тайтлы на экранах придуманы для примера.</div>
@@ -611,7 +644,7 @@
     var next = document.querySelector('.shots-arrow.next');
     function step() {
       var first = box.querySelector('.shot');
-      return first ? first.getBoundingClientRect().width + 14 : 234;
+      return first ? first.getBoundingClientRect().width + 14 : 258;
     }
     function arrows() {
       prev.disabled = box.scrollLeft <= 4;
@@ -622,6 +655,62 @@
     box.addEventListener('scroll', arrows, { passive: true });
     window.addEventListener('resize', arrows);
     arrows();
+
+    // Разделы: нажатие ведёт к первому экрану раздела, при листании подсвечивается свой
+    var chips = [].slice.call(document.querySelectorAll('#chips button'));
+    var heads = [].slice.call(box.querySelectorAll('.shot[data-g]'));
+    function at(el) { return el.offsetLeft - heads[0].offsetLeft; }
+    chips.forEach(function (c, i) { c.onclick = function () { box.scrollTo({ left: at(heads[i]), behavior: 'smooth' }); }; });
+    box.addEventListener('scroll', function () {
+      var n = 0;
+      heads.forEach(function (el, i) { if (box.scrollLeft >= at(el) - 40) n = i; });
+      if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 4) n = heads.length - 1;
+      chips.forEach(function (c, i) { c.classList.toggle('on', i === n); });
+    }, { passive: true });
+    // Картинки грузим, только когда экран показался. Когда ленту начали
+    // листать — ещё и два следующих, чтобы не ждать их под пальцем
+    var pics = [].slice.call(box.querySelectorAll('img[data-n]'));
+    function load(i) {
+      var im = pics[i];
+      if (!im || im.srcset) return;
+      var u = 'media/ui/n-' + im.dataset.n + '-';
+      im.sizes = '(max-width: 600px) min(66vw, 264px), 244px';
+      im.srcset = u + '264.webp 264w, ' + u + '480.webp 480w, ' + u + '640.webp 640w';
+    }
+    function show(from, extra) {
+      var n = Math.max(0, Math.floor(from / step())), end = Math.ceil((from + box.clientWidth) / step()) + extra;
+      for (; n < end; n++) load(n);
+    }
+    box.addEventListener('scroll', function () { show(box.scrollLeft, 2); }, { passive: true });
+    chips.forEach(function (c, i) { c.addEventListener('click', function () { show(at(heads[i]), 0); }); });
+    function near(el, margin, run) {
+      if (!('IntersectionObserver' in window)) return run();
+      var io = new IntersectionObserver(function (list) {
+        if (list.some(function (e) { return e.isIntersecting; })) { io.disconnect(); run(); }
+      }, { rootMargin: margin });
+      io.observe(el);
+    }
+    near(box, '0px', function () { show(box.scrollLeft, 0); });
+    near(document.getElementById('fan'), '300px', function () {
+      [].forEach.call(document.querySelectorAll('#fan [data-set]'), function (el) { el.srcset = el.dataset.set; });
+    });
+
+    // Нажатие на экран — во весь рост
+    var zoom = document.createElement('dialog');
+    zoom.className = 'zoom';
+    document.body.appendChild(zoom);
+    zoom.onclick = function () { zoom.close(); };
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.shot button');
+      if (!b || moved) return;
+      var im = b.querySelector('img');
+      zoom.innerHTML = '';
+      var big = new Image();
+      big.src = 'media/ui/n-' + im.dataset.n + '-840.webp';
+      big.alt = im.alt;
+      zoom.appendChild(big);
+      zoom.showModal();
+    });
 
     var down = false, moved = false, startX = 0, startLeft = 0;
     box.addEventListener('pointerdown', function (e) {
