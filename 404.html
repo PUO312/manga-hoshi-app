@@ -6,14 +6,18 @@
 <title>Manga Hoshi</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#090b14">
-<!-- Короткие ссылки mangahoshi.net/t/<название латиницей> (тайтл) и
-     /c/<название> (подборка). GitHub Pages не
+<!-- Короткие ссылки mangahoshi.net/t/<название латиницей или номер> (тайтл) и
+     /c/<название или код> (подборка). GitHub Pages не
      умеет переадресацию и на незнакомый адрес отдаёт эту страницу. У обычных
      тайтлов есть и своя, с превью (scripts/build_share_pages.py), сюда попадают
      сокращённые названия и только что добавленные тайтлы -->
 <script>
 (function () {
-  var m = /^\/([tc])\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/i.exec(location.pathname);
+  // С картинки в ролике набирают и русскими «т» и «с»
+  var path = location.pathname;
+  try { path = decodeURIComponent(path); } catch (e) { /* как есть */ }
+  path = path.replace(/^\/[тТ]\//, '/t/').replace(/^\/[сС]\//, '/c/');
+  var m = /^\/([tc])\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/i.exec(path);
   if (!m) return;
   var root = document.documentElement;
   root.className = 'wait'; // «Такой страницы нет» — только если правда нет
