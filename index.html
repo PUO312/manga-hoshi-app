@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="Манга, манхва и маньхуа на русском. Бесплатно, для Android, iPhone и Windows.">
+<meta property="og:description" content="Манга, манхва и маньхуа на русском. Бесплатно, для Android и iPhone.">
 <meta name="theme-color" content="#090b14">
 <!--
   Главная сайта и страница-посадка для ссылок «Поделиться тайтлом» и приглашений.
@@ -265,7 +265,7 @@
       <div class="cta">
         <a class="btn primary" id="heroMain" href="#get">Скачать</a>
         <a class="alt" id="heroAlt" href="https://app.mangahoshi.net/">Читать без установки</a>
-        <div class="note" id="heroNote">Android, iPhone и Windows. Веб-версия для телефонов и планшетов.</div>
+        <div class="note" id="heroNote">Android и iPhone. Без установки: в браузере на телефоне и компьютере.</div>
         <div class="inapp" id="inapp" hidden></div>
       </div>
     </section>
@@ -349,11 +349,11 @@
            href="https://github.com/PUO312/manga-hoshi-app/releases/latest/download/MangaHoshi.apk">Скачать для Android (APK)</a>
         <a class="btn secondary" id="downloadIos"
            href="https://github.com/PUO312/manga-hoshi-app/releases/download/ios-latest/MangaHoshi.ipa">Скачать для iPhone (.ipa)</a>
-        <a class="btn secondary" id="downloadWin"
+        <a class="btn secondary" id="downloadWin" hidden
            href="https://github.com/PUO312/manga-hoshi-app/releases/download/windows-latest/MangaHoshi-Setup.exe">Скачать для Windows</a>
         <a class="btn web" id="openWeb" href="https://app.mangahoshi.net/" target="_blank" rel="noopener">Открыть веб-версию</a>
-        <div class="small web-note">Веб-версия — только для телефонов и планшетов.
-          Без установки и без компьютера: откройте в браузере и добавьте на экран
+        <div class="small web-note">Веб-версия работает в браузере на телефоне, планшете и
+          компьютере. На телефоне откройте её и добавьте на экран
           «Домой» — будет как приложение, на весь экран.</div>
       </div>
       <div class="small" id="hint">
@@ -389,7 +389,7 @@
     </details>
 
     <!-- Windows: установщик без платной подписи — SmartScreen предупреждает -->
-    <details class="card ios" id="winHelp">
+    <details class="card ios" id="winHelp" hidden>
       <summary>Как установить на компьютер (Windows)</summary>
       <ol>
         <li>Скачайте <b>MangaHoshi-Setup.exe</b> кнопкой «Скачать для Windows»
@@ -518,7 +518,12 @@
   if (openUrl) open.href = openUrl; else open.hidden = true;
   var apk = document.getElementById('download');
   var win = document.getElementById('downloadWin');
-  var windows = !android && !ios && /Windows/.test(navigator.userAgent);
+  // Программа для Windows спрятана 2027-01-02: вернуть — true и снять hidden
+  // у downloadWin и winHelp
+  var WINDOWS = false;
+  // С компьютера читают прямо на сайте
+  var pc = !android && !ios;
+  var windows = WINDOWS && !android && !ios && /Windows/.test(navigator.userAgent);
   var ipa = document.getElementById('downloadIos');
   var iosHelp = document.getElementById('iosHelp');
   if (android || ios) {
@@ -545,7 +550,7 @@
   if (noApp || !android) {
     // Приложения нет (или не знаем) — главная кнопка «Скачать»
     open.className = 'btn secondary';
-    (ios ? web : windows ? win : apk).className = 'btn primary';
+    (ios || (pc && !windows) ? web : windows ? win : apk).className = 'btn primary';
     open.parentNode.insertBefore(document.getElementById('downloads'), open);
   }
 
@@ -625,7 +630,9 @@
       alt.textContent = 'Версии для телефона'; alt.href = '#get';
       note.textContent = 'Windows 10 и 11. Обновления приложение поставит само.';
     } else {
-      main.textContent = 'Выбрать версию';
+      main.textContent = 'Читать на сайте'; main.href = web.href;
+      alt.textContent = 'Приложение для телефона'; alt.href = '#get';
+      note.textContent = 'Открывается сразу в браузере, без установки и регистрации.';
     }
     // Браузер внутри TikTok, Instagram и т. п. часто не скачивает файлы
     if ((android || ios) && /musical_ly|bytedance|tiktok|trill|instagram|FBAN|FBAV/i.test(navigator.userAgent)) {
