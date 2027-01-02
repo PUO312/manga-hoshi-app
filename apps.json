@@ -1,0 +1,39 @@
+{
+ "apps": {
+  "android": {
+   "build": 100,
+   "date": "2027-01-02T13:44:56Z",
+   "size": 61347333,
+   "sha256": "67da5894fe8e35f3406a2c9988505c4d15c51ff0733ee425ba9ad57a0badd51f",
+   "url": "https://github.com/PUO312/manga-hoshi-app/releases/download/android-latest/MangaHoshi.apk",
+   "vt": null
+  },
+  "windows": {
+   "build": 98,
+   "date": "2027-01-02T13:43:32Z",
+   "size": 17661337,
+   "sha256": "6aee18c59b3a7e378aae2ebcfafb5b3cb5ffef7bd8970c9bfe7a365a861884e3",
+   "url": "https://github.com/PUO312/manga-hoshi-app/releases/download/windows-latest/MangaHoshi-Setup.exe",
+   "vt": null
+  },
+  "ios": {
+   "build": 13,
+   "date": "2026-12-31T11:32:01Z",
+   "size": 24886126,
+   "sha256": "a8374f0517efe5e9adcd7bfcd7a13a26e34f2619c050ea3752df836424d20cc1",
+   "url": "https://github.com/PUO312/manga-hoshi-app/releases/download/ios-latest/MangaHoshi.ipa",
+   "vt": null
+  }
+ },
+ "news": [
+  {
+   "date": "2027-01-02",
+   "items": [
+    "Колокольчик считает новые главы с момента, когда они появились у нас, и больше их не пропускает",
+    "Нажатие на уведомление всегда открывает нужный тайтл",
+    "Звёзды за чтение и магазин: оформления профиля и рамки для аватара",
+    "Уровень читателя рядом с ником, в комментариях ответы свёрнуты, пока их не откроешь"
+   ]
+  }
+ ]
+}
